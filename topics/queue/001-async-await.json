@@ -1,0 +1,49 @@
+{
+  "handle": "@dev.clean.arch",
+  "series": ".NET + AI Daily",
+  "topic": "async / await in C#",
+  "cover": {
+    "kicker": "C# FUNDAMENTALS",
+    "title": "async / await",
+    "highlight": "explained in 4 slides",
+    "subtitle": "Definition · Real-world example · Bad vs good code · Interview question"
+  },
+  "definition": {
+    "text": "async/await lets a method wait for slow I/O (database, HTTP, files) without blocking the thread. While it waits, the thread goes back to the pool to serve other work. When the I/O finishes, the code continues after the await.",
+    "points": [
+      "`async` marks a method that contains `await`",
+      "`await` pauses the method, not the thread",
+      "Returns `Task` or `Task<T>` (avoid `async void`)",
+      "It improves scalability, not raw speed"
+    ]
+  },
+  "example": {
+    "analogy_title": "The restaurant waiter",
+    "analogy": "A good waiter hands your order to the kitchen and serves other tables while it cooks. A bad waiter stands at the kitchen door until your food is ready. await is the good waiter.",
+    "caption": "In production: an ASP.NET Core API fetching an order from SQL Server",
+    "code": "[HttpGet(\"{id}\")]\npublic async Task<IActionResult> GetOrder(int id)\n{\n    // Thread is free while SQL Server works\n    var order = await _db.Orders.FindAsync(id);\n    return order is null ? NotFound() : Ok(order);\n}"
+  },
+  "bad_good": {
+    "bad": "public Order GetOrder(int id)\n{\n    // Blocks a thread until the DB replies\n    return _repo.GetOrderAsync(id).Result;\n}",
+    "good": "public async Task<Order> GetOrderAsync(int id)\n{\n    // Frees the thread while waiting\n    return await _repo.GetOrderAsync(id);\n}",
+    "why": "Under load, `.Result` and `.Wait()` exhaust the thread pool, and in UI or classic ASP.NET apps they can deadlock. Go async all the way."
+  },
+  "interview": {
+    "question": "Why can calling `.Result` on a Task cause a deadlock?",
+    "answer": [
+      "In apps with a SynchronizationContext (WPF, WinForms, classic ASP.NET), await tries to resume on the original thread.",
+      "`.Result` is blocking that same thread while it waits for the Task.",
+      "Each side waits for the other, so neither finishes: deadlock."
+    ],
+    "fix": "Use async all the way. In library code, add `ConfigureAwait(false)`.",
+    "followup": "Follow-up: Does async make code faster? No. It lets the same server handle more requests at once."
+  },
+  "cta": {
+    "title": "Save this for your next .NET interview",
+    "lines": [
+      "Follow for a new .NET + AI topic every day",
+      "Comment EBOOK to get the free interview playbook chapter"
+    ]
+  },
+  "caption": "async/await in C#, explained in 4 slides: definition, a real-world example, bad vs good code and a real interview question.\n\nSave this for your next .NET interview and follow @dev.clean.arch for a new topic every day.\n\nComment EBOOK to get the free interview playbook chapter.\n\n#dotnet #csharp #aspnetcore #asyncawait #codinginterview #softwareengineering #cleancode #programming"
+}
