@@ -2,7 +2,7 @@ name: Daily Instagram carousel
 
 on:
   schedule:
-    - cron: "53 3 * * *"    # 9:23 am IST, every day
+     - cron: "53 13 * * *"   # 7:23 pm IST, every day
   workflow_dispatch:
     inputs:
       track:
