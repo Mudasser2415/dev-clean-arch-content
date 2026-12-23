@@ -1,0 +1,7 @@
+async/await in C#, explained in 4 slides: definition, a real-world example, bad vs good code and a real interview question.
+
+Save this for your next .NET interview and follow @dev.clean.arch for a new topic every day.
+
+Comment EBOOK to get the free interview playbook chapter.
+
+#dotnet #csharp #aspnetcore #asyncawait #codinginterview #softwareengineering #cleancode #programming
