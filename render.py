@@ -50,7 +50,8 @@ CURRENT_LANG = [BRAND["lang"]]  # set per topic from its "code_lang" field
 
 
 EXT = {"csharp": ".cs", "javascript": ".js", "jsx": ".jsx", "typescript": ".ts", "tsx": ".tsx",
-       "python": ".py", "tsql": ".sql", "yaml": ".yaml", "json": ".json", "docker": ""}
+       "python": ".py", "tsql": ".sql", "yaml": ".yaml", "json": ".json", "docker": "",
+       "bash": ".sh", "terraform": ".tf", "hcl": ".tf"}
 
 
 def fname(base: str) -> str:
@@ -58,7 +59,7 @@ def fname(base: str) -> str:
     if lang == "docker":
         return f"{base}.Dockerfile"
     ext = EXT.get(lang, ".txt")
-    return f"{base.lower()}{ext}" if lang in ("python", "tsql") else f"{base}{ext}"
+    return f"{base.lower()}{ext}" if lang in ("python", "tsql", "bash", "terraform", "hcl", "yaml") else f"{base}{ext}"
 
 
 def code_window(code: str, title: str = "Program.cs", size: int = 26) -> str:

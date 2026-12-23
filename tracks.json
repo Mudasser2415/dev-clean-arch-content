@@ -4,8 +4,8 @@
     "mon": "js-react",
     "tue": "dotnet",
     "wed": "python",
-    "thu": "sql",
-    "fri": "genai",
+    "thu": ["sql", "aws"],
+    "fri": ["genai", "devops"],
     "sat": ["typescript", "microservices"],
     "sun": ["agentic", "dotnet"]
   },
@@ -13,21 +13,14 @@
     "dotnet": {
       "name": "C# & .NET",
       "interview": ".NET",
-      "code_langs": [
-        "csharp"
-      ],
+      "code_langs": ["csharp"],
       "language_rules": "Code is modern C# (.NET 8 or later): C#, ASP.NET Core Web API and RESTful API design. It must compile.",
       "hashtags": "#dotnet #csharp #aspnetcore #webapi #restapi #backend #codinginterview"
     },
     "microservices": {
       "name": "Microservices",
       "interview": "backend",
-      "code_langs": [
-        "csharp",
-        "yaml",
-        "docker",
-        "json"
-      ],
+      "code_langs": ["csharp", "yaml", "docker", "json"],
       "language_rules": "Code is C# (.NET 8+) for services, or YAML / Dockerfile / JSON for infrastructure. Keep it realistic for .NET microservices.",
       "hashtags": "#microservices #dotnet #systemdesign #softwarearchitecture #distributedsystems #backend"
     },
@@ -48,42 +41,44 @@
     "python": {
       "name": "Python & FastAPI",
       "interview": "Python",
-      "code_langs": [
-        "python"
-      ],
+      "code_langs": ["python"],
       "language_rules": "Code is Python 3.11+ with type hints. FastAPI examples use current FastAPI and Pydantic v2 syntax.",
       "hashtags": "#python #fastapi #backend #pythonprogramming #api #codinginterview"
     },
     "sql": {
       "name": "SQL Server",
       "interview": "SQL",
-      "code_langs": [
-        "tsql"
-      ],
+      "code_langs": ["tsql"],
       "language_rules": "Code is T-SQL for Microsoft SQL Server 2019 or later. Use realistic table names like Orders, Customers, Employees.",
       "hashtags": "#sql #sqlserver #tsql #database #dataengineering #codinginterview"
     },
     "genai": {
       "name": "Gen AI & LLMs",
       "interview": "AI engineer",
-      "code_langs": [
-        "python",
-        "csharp",
-        "json"
-      ],
+      "code_langs": ["python", "csharp", "json"],
       "language_rules": "Code is Python 3.11+ (official OpenAI or Anthropic SDKs, or plain HTTP) or C# with Microsoft.Extensions.AI. Only use APIs you are certain exist; prefer simple, conceptual code.",
       "hashtags": "#generativeai #llm #ai #promptengineering #rag #aiengineering"
     },
     "agentic": {
       "name": "Agentic AI",
       "interview": "AI engineer",
-      "code_langs": [
-        "python",
-        "csharp",
-        "json"
-      ],
+      "code_langs": ["python", "csharp", "json"],
       "language_rules": "Code is Python 3.11+ or C#. Show agent concepts (tool calling, agent loop, MCP) with simple, framework-light code. Only use APIs you are certain exist.",
       "hashtags": "#agenticai #aiagents #llm #mcp #ai #aiengineering"
+    },
+    "aws": {
+      "name": "AWS Cloud",
+      "interview": "cloud",
+      "code_langs": ["yaml", "json", "bash", "csharp", "python"],
+      "language_rules": "Code is AWS CLI (bash), CloudFormation YAML, IAM policy JSON, or the AWS SDK for .NET (C#) or boto3 (Python). Use only real AWS services, CLI commands, resource types and SDK methods.",
+      "hashtags": "#aws #cloudcomputing #awscloud #devops #serverless #cloudengineer"
+    },
+    "devops": {
+      "name": "DevOps",
+      "interview": "DevOps",
+      "code_langs": ["yaml", "docker", "bash", "terraform", "json"],
+      "language_rules": "Code is a Dockerfile, GitHub Actions or Kubernetes YAML, Terraform (HCL), or bash. Use real, current syntax (GitHub Actions v4 actions, Kubernetes apps/v1, Terraform 1.x).",
+      "hashtags": "#devops #docker #kubernetes #cicd #githubactions #terraform"
     }
   }
 }

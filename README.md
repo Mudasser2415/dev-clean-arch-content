@@ -55,8 +55,8 @@ The workflow runs every day at **9:23 am IST**. Each run:
    | Mon | JavaScript & React |
    | Tue | C# & .NET |
    | Wed | Python & FastAPI |
-   | Thu | SQL Server |
-   | Fri | Gen AI & LLMs |
+   | Thu | SQL Server / AWS Cloud (alternate weeks) |
+   | Fri | Gen AI & LLMs / DevOps (alternate weeks) |
    | Sat | TypeScript / Microservices (alternate weeks) |
    | Sun | Agentic AI / C# & .NET (alternate weeks) |
 
@@ -67,7 +67,7 @@ The workflow runs every day at **9:23 am IST**. Each run:
 
 If a track runs out of topics, its days use the track with the most topics left, so posting never stops while topics remain. To see what's left, run `python generate.py status`.
 
-**Change the plan:** edit `schedule` in `tracks.json`. Track ids: dotnet, microservices, js-react, typescript, python, sql, genai, agentic.
+**Change the plan:** edit `schedule` in `tracks.json`. Track ids: dotnet, microservices, js-react, typescript, python, sql, genai, agentic, aws, devops.
 **Change topics:** edit `topics/<track>.txt`. Add, delete or reorder lines.
 **Post a specific track now:** in the Actions tab, click Run workflow and type the track id.
 **Better writing:** add an `ANTHROPIC_API_KEY` repository secret (paid per use) to switch from GitHub Models to Claude.
