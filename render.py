@@ -21,6 +21,9 @@ from pygments import highlight
 from pygments.formatters import HtmlFormatter
 from pygments.lexers import get_lexer_by_name
 
+from reflow import reflow
+from vscode_style import highlight as vs_highlight
+
 ROOT = Path(__file__).parent
 W, H = 1080, 1350
 
@@ -63,11 +66,8 @@ def fname(base: str) -> str:
 
 
 def code_window(code: str, title: str = "Program.cs", size: int = 26) -> str:
-    try:
-        lexer = get_lexer_by_name(CURRENT_LANG[0])
-    except Exception:
-        lexer = get_lexer_by_name("text")
-    body = highlight(code, lexer, HtmlFormatter(nowrap=True, style=BRAND["code_style"]))
+    # VS Code Dark+ colours (same as the e-books); join lines that fit in 52 characters
+    body = vs_highlight(reflow(code, limit=52), CURRENT_LANG[0])
     return f"""
     <div class="backdrop"><div class="window">
       <div class="bar"><i style="background:#FF5F56"></i><i style="background:#FFBD2E"></i>
@@ -78,7 +78,7 @@ def code_window(code: str, title: str = "Program.cs", size: int = 26) -> str:
 
 def css() -> str:
     b = BRAND
-    pyg = HtmlFormatter(style=b["code_style"]).get_style_defs("pre")
+    pyg = ""
     fonts = (ROOT / "fonts").resolve().as_uri()
     return f"""
     @font-face {{ font-family: JBM; src: url('{fonts}/jetbrains-mono-latin-400-normal.woff2'); font-weight:400; }}
@@ -114,9 +114,10 @@ def css() -> str:
     .bar {{ display:flex; align-items:center; gap:10px; padding:16px 20px 4px; }}
     .bar i {{ width:16px; height:16px; border-radius:50%; display:inline-block; }}
     .bar span {{ margin-left:auto; margin-right:auto; transform:translateX(-30px); font-family:JBM; font-size:18px; color:#8A8F98; }}
-    pre {{ font-family:JBM, monospace; line-height:1.55; padding:14px 28px 26px; white-space:pre; background:transparent !important; }}
+    pre {{ font-family:JBM, monospace; color:#D4D4D4; line-height:1.58; padding:14px 28px 26px; white-space:pre; background:transparent !important; }}
     {pyg}
     pre {{ background:transparent !important; }}
+    pre, pre *, .ic {{ font-variant-ligatures:none !important; font-feature-settings:"liga" 0, "calt" 0, "dlig" 0 !important; }}
     .tag {{ display:inline-flex; align-items:center; gap:10px; font-size:26px; font-weight:800; letter-spacing:2px;
             padding:8px 18px; border-radius:999px; margin-bottom:14px; }}
     .tag.bad {{ background:{b['bad']}26; color:{b['bad']}; }}

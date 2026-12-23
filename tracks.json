@@ -14,14 +14,14 @@
       "name": "C# & .NET",
       "interview": ".NET",
       "code_langs": ["csharp"],
-      "language_rules": "Code is modern C# (.NET 8 or later): C#, ASP.NET Core Web API and RESTful API design. It must compile.",
+      "language_rules": "Code is modern C# 14 on .NET 10 (LTS): C#, ASP.NET Core Web API and RESTful API design. It must compile. Prefer current features (primary constructors, collection expressions, the field keyword) where they fit naturally.",
       "hashtags": "#dotnet #csharp #aspnetcore #webapi #restapi #backend #codinginterview"
     },
     "microservices": {
       "name": "Microservices",
       "interview": "backend",
       "code_langs": ["csharp", "yaml", "docker", "json"],
-      "language_rules": "Code is C# (.NET 8+) for services, or YAML / Dockerfile / JSON for infrastructure. Keep it realistic for .NET microservices.",
+      "language_rules": "Code is C# 14 on .NET 10 (LTS) for services, or YAML / Dockerfile / JSON for infrastructure. Keep it realistic for .NET microservices.",
       "hashtags": "#microservices #dotnet #systemdesign #softwarearchitecture #distributedsystems #backend"
     },
     "js-react": {
@@ -56,7 +56,7 @@
       "name": "Gen AI & LLMs",
       "interview": "AI engineer",
       "code_langs": ["python", "csharp", "json"],
-      "language_rules": "Code is Python 3.11+ (official OpenAI or Anthropic SDKs, or plain HTTP) or C# with Microsoft.Extensions.AI. Only use APIs you are certain exist; prefer simple, conceptual code.",
+      "language_rules": "Code is Python 3.11+ (official OpenAI or Anthropic SDKs, or plain HTTP) or C# on .NET 10 with Microsoft.Extensions.AI. Only use APIs you are certain exist; prefer simple, conceptual code.",
       "hashtags": "#generativeai #llm #ai #promptengineering #rag #aiengineering"
     },
     "agentic": {
