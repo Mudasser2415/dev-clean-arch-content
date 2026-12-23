@@ -1,0 +1,7 @@
+DI lifetimes in ASP.NET Core, explained in 4 slides: transient vs scoped vs singleton, a real-world example, the captive dependency bug and a real interview question.
+
+Save this for your next .NET interview and follow @dev.clean.arch for a new topic every day.
+
+Comment EBOOK to get the free interview playbook chapter.
+
+#dotnet #csharp #aspnetcore #dependencyinjection #codinginterview #softwareengineering #cleancode #backend
