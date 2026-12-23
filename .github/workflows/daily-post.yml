@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  models: read            # free AI from GitHub Models, used to write each carousel
 
 concurrency: daily-post
 
@@ -16,47 +17,43 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Pick next topic
-        id: pick
-        run: |
-          NEXT=$(ls topics/queue/*.json 2>/dev/null | sort | head -n 1 || true)
-          if [ -z "$NEXT" ]; then
-            echo "::warning::Queue is empty. Add topic JSON files to topics/queue/."
-          fi
-          echo "next=$NEXT" >> "$GITHUB_OUTPUT"
-
       - uses: actions/setup-python@v5
-        if: steps.pick.outputs.next != ''
         with:
           python-version: "3.12"
 
       - name: Install tools
-        if: steps.pick.outputs.next != ''
         run: |
           pip install playwright pygments pillow
           python -m playwright install --with-deps chromium
 
+      - name: Pick topic and write carousel with AI
+        id: pick
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # optional; leave unset to use free GitHub Models
+        run: python generate.py pick
+
       - name: Render slides
-        if: steps.pick.outputs.next != ''
+        if: steps.pick.outputs.json != ''
         id: render
         run: |
-          python render.py "${{ steps.pick.outputs.next }}" --out posts | tee render.log
+          python render.py "${{ steps.pick.outputs.json }}" --out posts | tee render.log
           OUT=$(grep '^OUT_DIR=' render.log | cut -d= -f2)
           rm -f "$OUT"/*.png "$OUT"/*.pdf
           echo "out=$OUT" >> "$GITHUB_OUTPUT"
 
       - name: Upload images (public URLs for Instagram)
-        if: steps.pick.outputs.next != ''
+        if: steps.pick.outputs.json != ''
         run: |
           git config user.name  "carousel-bot"
           git config user.email "carousel-bot@users.noreply.github.com"
-          git add posts
+          git add posts topics
           git commit -m "Render ${{ steps.render.outputs.out }}" || true
           git push
           sleep 20
 
       - name: Publish to Instagram
-        if: steps.pick.outputs.next != ''
+        if: steps.pick.outputs.json != ''
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
@@ -65,9 +62,9 @@ jobs:
         run: python publish.py "${{ steps.render.outputs.out }}"
 
       - name: Mark topic as posted
-        if: steps.pick.outputs.next != ''
+        if: steps.pick.outputs.json != ''
         run: |
-          mkdir -p topics/done
-          git mv "${{ steps.pick.outputs.next }}" topics/done/
-          git commit -m "Posted ${{ steps.pick.outputs.next }}"
+          python generate.py mark "${{ steps.pick.outputs.json }}" "${{ steps.pick.outputs.source }}"
+          git add -A topics
+          git commit -m "Posted ${{ steps.pick.outputs.json }}"
           git push
