@@ -1,0 +1,27 @@
+# devops topics, basic to advanced. One per line; # lines are ignored.
+What is DevOps?
+CI vs continuous delivery vs continuous deployment
+Git branching: GitFlow vs trunk-based
+Git merge vs rebase
+Docker images vs containers
+Writing a good Dockerfile
+Multi-stage Docker builds
+Docker Compose for local development
+Container registries
+GitHub Actions basics
+Building and testing .NET in GitHub Actions
+Secrets in CI/CD pipelines
+Kubernetes pods, deployments and services
+Kubernetes ConfigMaps and Secrets
+Kubernetes rolling updates and rollbacks
+Helm charts basics
+Infrastructure as code with Terraform
+Terraform state and remote backends
+Blue-green vs canary deployments
+Feature flags
+Monitoring vs observability
+Logs, metrics and traces
+Prometheus and Grafana basics
+SLIs, SLOs and SLAs
+Incident response and blameless postmortems
+DevSecOps: scanning images and dependencies

@@ -1,0 +1,28 @@
+# aws topics, basic to advanced. One per line; # lines are ignored.
+What is cloud computing? IaaS vs PaaS vs SaaS
+AWS regions and availability zones
+IAM users, groups and roles
+IAM policies and least privilege
+EC2 basics
+EC2 pricing: on-demand, reserved and spot
+S3 basics: buckets and objects
+S3 storage classes
+VPC, subnets and route tables
+Security groups vs NACLs
+Load balancers: ALB vs NLB
+Auto Scaling groups
+RDS vs DynamoDB
+DynamoDB partition and sort keys
+AWS Lambda basics
+Lambda cold starts
+API Gateway with Lambda
+SQS vs SNS vs EventBridge
+CloudWatch logs, metrics and alarms
+Secrets Manager vs Parameter Store
+ECS vs EKS vs Fargate
+CloudFront CDN
+Route 53 basics
+CloudFormation vs AWS CDK
+Deploying a .NET API to AWS
+The AWS Well-Architected Framework
+Cost optimization on AWS
