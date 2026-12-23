@@ -1,0 +1,73 @@
+name: Daily Instagram carousel
+
+on:
+  schedule:
+    - cron: "23 13 * * *"   # 6:53 pm IST
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency: daily-post
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pick next topic
+        id: pick
+        run: |
+          NEXT=$(ls topics/queue/*.json 2>/dev/null | sort | head -n 1 || true)
+          if [ -z "$NEXT" ]; then
+            echo "::warning::Queue is empty. Add topic JSON files to topics/queue/."
+          fi
+          echo "next=$NEXT" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-python@v5
+        if: steps.pick.outputs.next != ''
+        with:
+          python-version: "3.12"
+
+      - name: Install tools
+        if: steps.pick.outputs.next != ''
+        run: |
+          pip install playwright pygments pillow
+          python -m playwright install --with-deps chromium
+
+      - name: Render slides
+        if: steps.pick.outputs.next != ''
+        id: render
+        run: |
+          python render.py "${{ steps.pick.outputs.next }}" --out posts | tee render.log
+          OUT=$(grep '^OUT_DIR=' render.log | cut -d= -f2)
+          rm -f "$OUT"/*.png "$OUT"/*.pdf
+          echo "out=$OUT" >> "$GITHUB_OUTPUT"
+
+      - name: Upload images (public URLs for Instagram)
+        if: steps.pick.outputs.next != ''
+        run: |
+          git config user.name  "carousel-bot"
+          git config user.email "carousel-bot@users.noreply.github.com"
+          git add posts
+          git commit -m "Render ${{ steps.render.outputs.out }}" || true
+          git push
+          sleep 20
+
+      - name: Publish to Instagram
+        if: steps.pick.outputs.next != ''
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GRAPH_HOST: graph.facebook.com
+          IMAGE_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}/${{ steps.render.outputs.out }}
+        run: python publish.py "${{ steps.render.outputs.out }}"
+
+      - name: Mark topic as posted
+        if: steps.pick.outputs.next != ''
+        run: |
+          mkdir -p topics/done
+          git mv "${{ steps.pick.outputs.next }}" topics/done/
+          git commit -m "Posted ${{ steps.pick.outputs.next }}"
+          git push
