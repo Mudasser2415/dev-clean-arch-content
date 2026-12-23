@@ -2,8 +2,13 @@ name: Daily Instagram carousel
 
 on:
   schedule:
-    - cron: "23 13 * * *"   # 6:53 pm IST
-  workflow_dispatch: {}
+    - cron: "53 3 * * *"    # 9:23 am IST, every day
+  workflow_dispatch:
+    inputs:
+      track:
+        description: "Optional: force a track (dotnet, microservices, js-react, typescript, python, sql, genai, agentic). Leave empty to follow the weekly plan."
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -23,7 +28,7 @@ jobs:
 
       - name: Install tools
         run: |
-          pip install playwright pygments pillow
+          pip install playwright "pygments>=2.17" pillow
           python -m playwright install --with-deps chromium
 
       - name: Pick topic and write carousel with AI
@@ -31,6 +36,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # optional; leave unset to use free GitHub Models
+          TRACK: ${{ github.event.inputs.track }}
         run: python generate.py pick
 
       - name: Render slides
@@ -49,6 +55,7 @@ jobs:
           git config user.email "carousel-bot@users.noreply.github.com"
           git add posts topics
           git commit -m "Render ${{ steps.render.outputs.out }}" || true
+          git pull --rebase
           git push
           sleep 20
 
@@ -64,7 +71,8 @@ jobs:
       - name: Mark topic as posted
         if: steps.pick.outputs.json != ''
         run: |
-          python generate.py mark "${{ steps.pick.outputs.json }}" "${{ steps.pick.outputs.source }}"
+          python generate.py mark "${{ steps.pick.outputs.json }}" "${{ steps.pick.outputs.track }}" "${{ steps.pick.outputs.source }}"
           git add -A topics
-          git commit -m "Posted ${{ steps.pick.outputs.json }}"
+          git commit -m "Posted ${{ steps.pick.outputs.track }}: ${{ steps.pick.outputs.json }}"
+          git pull --rebase
           git push
