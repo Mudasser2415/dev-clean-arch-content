@@ -44,15 +44,22 @@ After that, it runs automatically every day at **6:53 pm IST**. To change the ti
 
 ---
 
-## Weekly routine (Sunday, about 20 minutes)
+## How daily posting works (fully automatic)
 
-1. Paste `CLAUDE_PROMPT.md` into Claude and ask: *"Give me a week of topics: <topic 1>, <topic 2>, … <topic 7>"*.
-2. **Review every slide's text and code.** You're the expert, and real review keeps the account trustworthy.
-3. Save each JSON block in `topics/queue/` with a number in the filename so they post in order: `002-dependency-injection.json`, `003-ef-core-tracking.json`, and so on.
-4. Optional: preview the slides on your computer first with `python render.py topics/queue/002-....json`.
-5. Commit and push. The workflow posts one topic per day and moves it to `topics/done/`.
+Every day at 6:53 pm IST the workflow:
 
-If the queue runs empty, the workflow skips that day and shows a warning in the Actions tab.
+1. **Picks a topic.** A hand-written JSON in `topics/queue/` always goes first. Otherwise it takes the next line from `topics/topics.txt` that isn't in `topics/posted.txt` yet.
+2. **Writes the carousel with AI**, using free GitHub Models (`openai/gpt-4.1`) with the repository's built-in token, so there's no extra key or cost.
+3. **Checks the result:** every field is present, code lines fit, and each slide is rendered and measured. If anything is too long, the AI gets the exact problem and fixes it (up to 4 tries). If it still fails, nothing is posted that day and GitHub emails you.
+4. **Renders and publishes** the carousel to Instagram.
+5. **Records it** in `topics/posted.txt` (date | topic) and saves the content in `topics/done/`.
+
+You don't need to do anything day to day. Optional:
+
+- **Change topics:** edit `topics/topics.txt`. Add, delete or reorder lines.
+- **Check quality:** look at the posts each week. If one is wrong, delete it on Instagram and fix the topic.
+- **Better writing:** add a repository secret `ANTHROPIC_API_KEY` (from console.anthropic.com, paid per use, a few rupees per carousel). The generator then uses Claude instead of GitHub Models.
+- **Hand-written post:** put a JSON (format: `topics/example.json`) in `topics/queue/` and it goes out next.
 
 ## Maintenance
 

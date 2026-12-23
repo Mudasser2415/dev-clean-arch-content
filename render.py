@@ -138,14 +138,14 @@ def build_slides(t: dict) -> list[tuple[str, str]]:
         <p class="muted" style="font-size:34px">{inline(c['subtitle'])}</p>""")))
     pts = "".join(f"<li>{inline(p)}</li>" for p in d["points"])
     s.append(("01-definition", frame(t, 2, total, f"""
-        <h2>What is {inline(t['topic'])}?</h2>
+        <h2>{inline(d.get('title') or 'What is ' + t['topic'] + '?')}</h2>
         <p>{inline(d['text'])}</p>
         <div class="card"><ul>{pts}</ul></div>""", "01 — Definition")))
     s.append(("02-real-world", frame(t, 3, total, f"""
         <h2>{inline(e['analogy_title'])}</h2>
         <p>{inline(e['analogy'])}</p>
         <p class="muted" style="font-size:26px">{inline(e['caption'])}</p>
-        {code_window(e['code'], 'OrdersController.cs', 27)}""", "02 — Real-world example")))
+        {code_window(e['code'], e.get('file', 'Program.cs'), 27)}""", "02 — Real-world example")))
     s.append(("03-bad-vs-good", frame(t, 4, total, f"""
         <div><span class="tag bad">✕ BAD</span>{code_window(bg['bad'], 'Bad.cs', 26)}</div>
         <div><span class="tag good">✓ GOOD</span>{code_window(bg['good'], 'Good.cs', 26)}</div>
@@ -169,15 +169,13 @@ def slug(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
 
 
-def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("topic_json")
-    ap.add_argument("--out", default="out")
-    ap.add_argument("--html", action="store_true", help="keep the HTML files")
-    args = ap.parse_args()
+SLIDE_FIELD = {"00-cover": "cover", "01-definition": "definition", "02-real-world": "example",
+               "03-bad-vs-good": "bad_good", "04-interview": "interview", "05-cta": "cta"}
 
-    t = json.loads(Path(args.topic_json).read_text(encoding="utf-8"))
-    out = Path(args.out) / slug(t["topic"])
+
+def render_topic(t: dict, out_root, keep_html: bool = False):
+    """Render one topic. Returns (output folder, list of problems). A problem = text that doesn't fit."""
+    out = Path(out_root) / slug(t["topic"])
     out.mkdir(parents=True, exist_ok=True)
 
     from playwright.sync_api import sync_playwright
@@ -192,28 +190,45 @@ def main() -> None:
             page.goto(f.resolve().as_uri())
             page.wait_for_load_state("networkidle")
             # overflow check: content taller than the slide = too much text for one slide
-            over = page.evaluate("() => { const m = document.querySelector('main'); return m.scrollHeight - m.clientHeight; }")
+            over = page.evaluate("""() => { const m = document.querySelector('main');
+                const r = [...m.children].map(c => c.getBoundingClientRect());
+                const used = Math.max(...r.map(x => x.bottom)) - Math.min(...r.map(x => x.top));
+                return Math.max(0, Math.ceil(used - m.clientHeight)); }""")
             wide = page.evaluate("() => Math.max(0, ...[...document.querySelectorAll('pre')].map(p => p.scrollWidth - p.clientWidth))")
             if over > 0 or wide > 0:
-                problems.append(f"{name}: {over}px too tall, {wide}px too wide — shorten text or code")
+                problems.append(f"'{SLIDE_FIELD[name]}' slide: {over}px too tall, {wide}px of code too wide")
             png = out / f"{name}.png"
             page.screenshot(path=str(png))
             pngs.append(png)
             # Instagram's publishing API only accepts JPEG
             page.screenshot(path=str(out / f"{name}.jpg"), type="jpeg", quality=95)
-            if not args.html:
+            if not keep_html:
                 f.unlink()
         browser.close()
 
     from PIL import Image
     imgs = [Image.open(x).convert("RGB") for x in pngs]
     imgs[0].save(out / "carousel-linkedin.pdf", save_all=True, append_images=imgs[1:])
-
     (out / "caption.txt").write_text(t.get("caption", ""), encoding="utf-8")
-    print(f"Wrote {len(pngs)} slides (PNG + JPG), PDF and caption to {out}")
+    return out, problems
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("topic_json")
+    ap.add_argument("--out", default="out")
+    ap.add_argument("--html", action="store_true", help="keep the HTML files")
+    ap.add_argument("--strict", action="store_true", help="exit with code 3 if any slide overflows")
+    args = ap.parse_args()
+
+    t = json.loads(Path(args.topic_json).read_text(encoding="utf-8"))
+    out, problems = render_topic(t, args.out, args.html)
+    print(f"Wrote 6 slides (PNG + JPG), PDF and caption to {out}")
     print(f"OUT_DIR={out}")
     for pr in problems:
         print("WARNING", pr, file=sys.stderr)
+    if problems and args.strict:
+        sys.exit(3)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,51 @@
+{
+  "handle": "@dev.clean.arch",
+  "series": ".NET + AI Daily",
+  "topic": "IDisposable and using",
+  "cover": {
+    "kicker": "C# FUNDAMENTALS",
+    "title": "IDisposable & using",
+    "highlight": "explained in 4 slides",
+    "subtitle": "Definition · Real-world example · Bad vs good code · Interview question"
+  },
+  "definition": {
+    "text": "`IDisposable` lets an object release resources like database connections, files and sockets as soon as you're done, instead of waiting for the garbage collector. `using` calls `Dispose` for you.",
+    "points": [
+      "The GC frees memory, not connections or files",
+      "`using` disposes even when an exception is thrown",
+      "`await using` for `IAsyncDisposable`",
+      "Dispose what you create; DI disposes the rest"
+    ],
+    "title": "What are IDisposable and using?"
+  },
+  "example": {
+    "analogy_title": "The water tap",
+    "analogy": "You turn the tap off as soon as you're done, not whenever someone notices it running. Dispose is turning off the tap; the garbage collector is that someone.",
+    "caption": "In production: reading a file safely",
+    "code": "using var reader = new StreamReader(path);\nstring? header = await reader.ReadLineAsync();\n// reader is disposed at the end of scope,\n// even if an exception is thrown",
+    "file": "CsvImporter.cs"
+  },
+  "bad_good": {
+    "bad": "var conn = new SqlConnection(cs);\nawait conn.OpenAsync();\nawait RunReportAsync(conn);\nconn.Close(); // skipped on an exception",
+    "good": "await using var conn = new SqlConnection(cs);\nawait conn.OpenAsync();\nawait RunReportAsync(conn);\n// closed automatically, even on errors",
+    "why": "If `RunReportAsync` throws, the connection never returns to the pool. Under load the pool runs out and requests start timing out."
+  },
+  "interview": {
+    "question": "Why shouldn't you create and dispose an HttpClient per request?",
+    "answer": [
+      "Each new `HttpClient` opens new connections instead of reusing existing ones.",
+      "After disposal, sockets stay in `TIME_WAIT` for a while before the OS frees them.",
+      "Under heavy traffic the server runs out of sockets: socket exhaustion."
+    ],
+    "fix": "Use `IHttpClientFactory` or one long-lived `HttpClient` instead.",
+    "followup": "Follow-up: Doesn't that contradict using? Not every IDisposable is meant to be short-lived."
+  },
+  "caption": "IDisposable and using in C#, explained in 4 slides: why the GC isn't enough, a real-world example, a connection leak and the HttpClient interview trap.\n\nSave this for your next .NET interview and follow @dev.clean.arch for a new topic every day.\n\nComment EBOOK to get the free interview playbook chapter.\n\n#dotnet #csharp #idisposable #httpclient #codinginterview #softwareengineering #cleancode #backend",
+  "cta": {
+    "title": "Save this for your next .NET interview",
+    "lines": [
+      "Follow for a new .NET + AI topic every day",
+      "Comment EBOOK to get the free interview playbook chapter"
+    ]
+  }
+}

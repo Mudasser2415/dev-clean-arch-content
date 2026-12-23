@@ -1,0 +1,51 @@
+{
+  "handle": "@dev.clean.arch",
+  "series": ".NET + AI Daily",
+  "topic": "Middleware in ASP.NET Core",
+  "cover": {
+    "kicker": "ASP.NET CORE",
+    "title": "Middleware",
+    "highlight": "explained in 4 slides",
+    "subtitle": "Definition · Real-world example · Bad vs good code · Interview question"
+  },
+  "definition": {
+    "text": "Middleware are steps in the ASP.NET Core request pipeline. Each one can inspect the request, call the next step, and then work on the response on the way back out.",
+    "points": [
+      "Order in `Program.cs` is execution order",
+      "`app.Use` can call the next middleware",
+      "`app.Run` ends the pipeline",
+      "Responses travel back in reverse order"
+    ],
+    "title": "What is middleware?"
+  },
+  "example": {
+    "analogy_title": "Airport checkpoints",
+    "analogy": "Check-in, then security, then passport control, then the gate. Each checkpoint can stop you or let you through, and the order matters: you can't board before security.",
+    "caption": "In production: logging how long every request takes",
+    "code": "app.Use(async (context, next) =>\n{\n    var sw = Stopwatch.StartNew();\n    await next(context);\n    app.Logger.LogInformation(\n        \"{Path} took {Ms} ms\",\n        context.Request.Path,\n        sw.ElapsedMilliseconds);\n});",
+    "file": "Program.cs"
+  },
+  "bad_good": {
+    "bad": "app.UseAuthorization();\napp.UseAuthentication(); // too late\napp.MapControllers();",
+    "good": "app.UseAuthentication(); // who are you?\napp.UseAuthorization();  // are you allowed?\napp.MapControllers();",
+    "why": "If authorization runs first, the user isn't identified yet, so logged-in users get 401 or 403 errors. Authenticate, then authorize."
+  },
+  "interview": {
+    "question": "What is the difference between app.Use and app.Run?",
+    "answer": [
+      "`app.Use` receives a `next` delegate and can pass the request on to the next middleware.",
+      "`app.Run` has no `next`: it is terminal and ends the pipeline.",
+      "Middleware registered after an `app.Run` never executes."
+    ],
+    "fix": "Use `app.Run` only as the last step; put shared logic in `app.Use`.",
+    "followup": "Follow-up: How does middleware short-circuit? By writing a response without calling `next`."
+  },
+  "caption": "Middleware in ASP.NET Core, explained in 4 slides: how the request pipeline works, a real-world example, the auth order bug and a real interview question.\n\nSave this for your next .NET interview and follow @dev.clean.arch for a new topic every day.\n\nComment EBOOK to get the free interview playbook chapter.\n\n#dotnet #csharp #aspnetcore #middleware #webapi #codinginterview #softwareengineering #backend",
+  "cta": {
+    "title": "Save this for your next .NET interview",
+    "lines": [
+      "Follow for a new .NET + AI topic every day",
+      "Comment EBOOK to get the free interview playbook chapter"
+    ]
+  }
+}

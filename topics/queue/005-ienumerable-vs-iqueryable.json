@@ -1,0 +1,51 @@
+{
+  "handle": "@dev.clean.arch",
+  "series": ".NET + AI Daily",
+  "topic": "IEnumerable vs IQueryable",
+  "cover": {
+    "kicker": "LINQ + EF CORE",
+    "title": "IEnumerable vs IQueryable",
+    "highlight": "explained in 4 slides",
+    "subtitle": "Definition · Real-world example · Bad vs good code · Interview question"
+  },
+  "definition": {
+    "text": "`IQueryable` builds an expression that EF Core translates to SQL, so filtering runs in the database. `IEnumerable` runs LINQ in your app's memory over data already loaded.",
+    "points": [
+      "`IQueryable`: filter, sort and page in SQL",
+      "`IEnumerable`: work on objects in memory",
+      "Both are lazy until you enumerate them",
+      "The declared type decides where LINQ runs"
+    ],
+    "title": "IEnumerable vs IQueryable: what's the difference?"
+  },
+  "example": {
+    "analogy_title": "The librarian",
+    "analogy": "IQueryable is asking the librarian for the three books you need. IEnumerable is carrying the whole shelf home and picking three on your kitchen table.",
+    "caption": "In production: paging orders in SQL Server",
+    "code": "var page = await _db.Orders\n    .Where(o => o.CustomerId == id)\n    .OrderByDescending(o => o.CreatedAt)\n    .Skip(20).Take(10)\n    .ToListAsync(); // one SQL query",
+    "file": "OrdersController.cs"
+  },
+  "bad_good": {
+    "bad": "IEnumerable<Order> orders = _db.Orders;\nvar big = orders\n    .Where(o => o.Total > 1000)\n    .ToList(); // loads ALL rows first",
+    "good": "IQueryable<Order> orders = _db.Orders;\nvar big = orders\n    .Where(o => o.Total > 1000)\n    .ToList(); // WHERE runs in SQL",
+    "why": "Same code, different type. As `IEnumerable`, EF Core reads the entire table and filters in memory, which is slow with large tables."
+  },
+  "interview": {
+    "question": "Why can returning IEnumerable from a repository hurt performance?",
+    "answer": [
+      "The repository query runs as soon as the caller enumerates it, without the caller's filters.",
+      "Any `Where`, `Skip` or `Take` the caller adds then runs in memory.",
+      "So the database returns far more rows than needed."
+    ],
+    "fix": "Filter and page inside the repository, or expose focused query methods.",
+    "followup": "Follow-up: Is IQueryable always better? No. Once data is in memory, IEnumerable is the right choice."
+  },
+  "caption": "IEnumerable vs IQueryable, explained in 4 slides: where your LINQ really runs, a real-world example, a costly bug and a real interview question.\n\nSave this for your next .NET interview and follow @dev.clean.arch for a new topic every day.\n\nComment EBOOK to get the free interview playbook chapter.\n\n#dotnet #csharp #linq #efcore #sqlserver #codinginterview #performance #backend",
+  "cta": {
+    "title": "Save this for your next .NET interview",
+    "lines": [
+      "Follow for a new .NET + AI topic every day",
+      "Comment EBOOK to get the free interview playbook chapter"
+    ]
+  }
+}
