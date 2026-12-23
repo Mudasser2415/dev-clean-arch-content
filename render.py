@@ -46,8 +46,26 @@ def inline(text: str) -> str:
     return re.sub(r"`([^`]+)`", r'<code class="ic">\1</code>', out)
 
 
+CURRENT_LANG = [BRAND["lang"]]  # set per topic from its "code_lang" field
+
+
+EXT = {"csharp": ".cs", "javascript": ".js", "jsx": ".jsx", "typescript": ".ts", "tsx": ".tsx",
+       "python": ".py", "tsql": ".sql", "yaml": ".yaml", "json": ".json", "docker": ""}
+
+
+def fname(base: str) -> str:
+    lang = CURRENT_LANG[0]
+    if lang == "docker":
+        return f"{base}.Dockerfile"
+    ext = EXT.get(lang, ".txt")
+    return f"{base.lower()}{ext}" if lang in ("python", "tsql") else f"{base}{ext}"
+
+
 def code_window(code: str, title: str = "Program.cs", size: int = 26) -> str:
-    lexer = get_lexer_by_name(BRAND["lang"])
+    try:
+        lexer = get_lexer_by_name(CURRENT_LANG[0])
+    except Exception:
+        lexer = get_lexer_by_name("text")
     body = highlight(code, lexer, HtmlFormatter(nowrap=True, style=BRAND["code_style"]))
     return f"""
     <div class="backdrop"><div class="window">
@@ -128,6 +146,7 @@ def frame(t: dict, idx: int, total: int, inner: str, label: str = "") -> str:
 
 
 def build_slides(t: dict) -> list[tuple[str, str]]:
+    CURRENT_LANG[0] = t.get("code_lang", BRAND["lang"])
     c, d, e, bg, iq, cta = t["cover"], t["definition"], t["example"], t["bad_good"], t["interview"], t["cta"]
     total = 6
     s = []
@@ -147,8 +166,8 @@ def build_slides(t: dict) -> list[tuple[str, str]]:
         <p class="muted" style="font-size:26px">{inline(e['caption'])}</p>
         {code_window(e['code'], e.get('file', 'Program.cs'), 27)}""", "02 — Real-world example")))
     s.append(("03-bad-vs-good", frame(t, 4, total, f"""
-        <div><span class="tag bad">✕ BAD</span>{code_window(bg['bad'], 'Bad.cs', 26)}</div>
-        <div><span class="tag good">✓ GOOD</span>{code_window(bg['good'], 'Good.cs', 26)}</div>
+        <div><span class="tag bad">✕ BAD</span>{code_window(bg['bad'], fname('Bad'), 26)}</div>
+        <div><span class="tag good">✓ GOOD</span>{code_window(bg['good'], fname('Good'), 26)}</div>
         <p style="font-size:28px">{inline(bg['why'])}</p>""", "03 — Bad vs good code")))
     steps = "".join(f"<li>{inline(a)}</li>" for a in iq["answer"])
     s.append(("04-interview", frame(t, 5, total, f"""

@@ -1,0 +1,53 @@
+{
+  "handle": "@dev.clean.arch",
+  "series": "C# & .NET Daily",
+  "topic": "AsNoTracking in EF Core",
+  "cover": {
+    "kicker": "EF CORE PERFORMANCE",
+    "title": "AsNoTracking",
+    "highlight": "explained in 4 slides",
+    "subtitle": "Definition · Real-world example · Bad vs good code · Interview question"
+  },
+  "definition": {
+    "text": "By default, EF Core tracks every entity a query returns so it can detect changes when you call `SaveChanges`. `AsNoTracking` skips that bookkeeping for data you only read.",
+    "points": [
+      "Tracking keeps a snapshot of every row",
+      "`AsNoTracking` uses less memory and CPU",
+      "Best for read-only lists and reports",
+      "Untracked entities are not saved by `SaveChanges`"
+    ],
+    "title": "What is AsNoTracking?"
+  },
+  "example": {
+    "analogy_title": "The library",
+    "analogy": "Borrowing a book means the library records it and watches for its return. Reading it in the reading room needs no record at all. Read-only queries are the reading room.",
+    "caption": "In production: a read-only product list for an API",
+    "code": "var products = await _db.Products\n    .AsNoTracking()\n    .Where(p => p.IsActive)\n    .OrderBy(p => p.Name)\n    .ToListAsync();",
+    "file": "ProductsController.cs"
+  },
+  "bad_good": {
+    "bad": "// Read-only report, but every row is tracked\nvar orders = await _db.Orders\n    .Where(o => o.Year == 2026)\n    .ToListAsync();",
+    "good": "// Read-only report, no tracking overhead\nvar orders = await _db.Orders\n    .AsNoTracking()\n    .Where(o => o.Year == 2026)\n    .ToListAsync();",
+    "why": "For thousands of rows you never change, tracking wastes memory and time. Add `AsNoTracking` to read-only queries."
+  },
+  "interview": {
+    "question": "When should you NOT use AsNoTracking?",
+    "answer": [
+      "When you plan to change the entities and call `SaveChanges`: untracked changes are silently ignored.",
+      "When the same row appears many times: no-tracking creates a separate object for each occurrence.",
+      "For that case, `AsNoTrackingWithIdentityResolution` reuses one object per row without tracking."
+    ],
+    "fix": "Track entities you update; use `AsNoTracking` for everything read-only.",
+    "followup": "Follow-up: Can you make no-tracking the default? Yes, set `QueryTrackingBehavior.NoTracking` on the context."
+  },
+  "caption": "AsNoTracking in EF Core, explained in 4 slides: what change tracking costs, a real-world example, bad vs good queries and a real interview question.\n\nSave this for your next .NET interview and follow @dev.clean.arch for a new topic every day.\n\nComment EBOOK to get the free interview playbook chapter.\n\n#dotnet #csharp #efcore #entityframework #sqlserver #codinginterview #performance #backend",
+  "cta": {
+    "title": "Save this for your next .NET interview",
+    "lines": [
+      "Follow for daily .NET, React, Python, SQL and AI topics",
+      "Comment EBOOK to get the free interview playbook chapter"
+    ]
+  },
+  "code_lang": "csharp",
+  "track": "dotnet"
+}

@@ -1,0 +1,51 @@
+# dotnet topics, basic to advanced. One per line; # lines are ignored.
+Value types vs reference types in C#
+Classes, objects and constructors
+Properties vs fields in C#
+Access modifiers in C#
+Static vs instance members
+String vs StringBuilder
+Nullable reference types
+Interfaces vs abstract classes
+Generics in C#
+Extension methods
+Delegates, Func and Action
+LINQ basics: Where, Select and OrderBy
+Deferred execution in LINQ
+Exception handling: throw vs throw ex
+Pattern matching and switch expressions
+const vs readonly in C#
+What is a REST API?
+HTTP methods: GET, POST, PUT, PATCH, DELETE
+HTTP status codes every API should use
+Minimal APIs vs controllers
+Routing and route parameters in ASP.NET Core
+Model binding: FromBody, FromQuery, FromRoute
+Model validation with data annotations
+IActionResult vs typed results
+DTOs vs entities in Web APIs
+Global exception handling with IExceptionHandler
+ProblemDetails for API errors
+The Options pattern with IOptions
+Logging with ILogger
+Pagination, filtering and sorting in REST APIs
+API versioning in ASP.NET Core
+JWT authentication in ASP.NET Core
+Policy-based authorization
+CORS explained
+Rate limiting middleware
+Idempotency: PUT vs POST
+Background services with BackgroundService
+Health checks in ASP.NET Core
+CancellationToken in Web APIs
+Task.WhenAll vs awaiting in a loop
+SOLID: Single Responsibility Principle
+SOLID: Dependency Inversion Principle
+Clean Architecture layers
+Repository pattern: when it helps and when it hurts
+CQRS explained
+Result pattern vs exceptions
+Unit tests with xUnit
+Integration tests with WebApplicationFactory
+Span<T> and Memory<T>
+ValueTask vs Task

@@ -1,0 +1,27 @@
+# genai topics, basic to advanced. One per line; # lines are ignored.
+What is Generative AI?
+How LLMs work: next-token prediction
+Tokens and tokenization
+The context window
+Temperature and top-p
+Prompt engineering basics
+Zero-shot vs few-shot prompting
+System prompts
+Structured JSON output from LLMs
+Hallucinations and how to reduce them
+Embeddings explained
+Vector databases
+Semantic search vs keyword search
+RAG: retrieval-augmented generation
+Chunking strategies for RAG
+RAG vs fine-tuning
+Calling an LLM API from Python
+Calling an LLM from C# with Microsoft.Extensions.AI
+Streaming LLM responses
+Controlling token cost and latency
+Prompt injection
+Evaluating LLM output quality
+Guardrails for LLM apps
+Open-weight vs closed models
+Running local models with Ollama
+Multimodal models

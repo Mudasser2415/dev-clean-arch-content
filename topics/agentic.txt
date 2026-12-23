@@ -1,0 +1,17 @@
+# agentic topics, basic to advanced. One per line; # lines are ignored.
+What is an AI agent?
+Chatbot vs AI agent
+Function calling (tool use)
+The agent loop: reason, act, observe
+The ReAct pattern
+Agent memory: short-term vs long-term
+Planning in AI agents
+Model Context Protocol (MCP)
+Building an MCP server
+Multi-agent systems
+The orchestrator-worker pattern
+Human-in-the-loop agents
+Agent guardrails and permissions
+Evaluating AI agents
+LangGraph basics
+Common agent failure modes

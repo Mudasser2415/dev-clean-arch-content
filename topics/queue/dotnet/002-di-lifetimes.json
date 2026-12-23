@@ -1,0 +1,53 @@
+{
+  "handle": "@dev.clean.arch",
+  "series": "C# & .NET Daily",
+  "topic": "DI lifetimes in .NET",
+  "cover": {
+    "kicker": "ASP.NET CORE",
+    "title": "DI lifetimes",
+    "highlight": "explained in 4 slides",
+    "subtitle": "Definition · Real-world example · Bad vs good code · Interview question"
+  },
+  "definition": {
+    "text": "Dependency injection means the framework creates your services and hands them to the classes that need them. Each service is registered with a lifetime that decides how long one instance lives.",
+    "points": [
+      "`Transient`: a new instance every time",
+      "`Scoped`: one instance per HTTP request",
+      "`Singleton`: one instance for the whole app",
+      "`DbContext` is scoped by default"
+    ],
+    "title": "What are DI lifetimes?"
+  },
+  "example": {
+    "analogy_title": "The hotel",
+    "analogy": "Towels are transient: you get fresh ones every time. Your room is scoped: it's yours for one stay. The lobby is a singleton: every guest shares the same one.",
+    "caption": "In production: registering services in Program.cs",
+    "code": "builder.Services.AddTransient<IEmailSender,\n    SmtpEmailSender>();\nbuilder.Services.AddScoped<IOrderService,\n    OrderService>();\nbuilder.Services.AddSingleton<IClock,\n    SystemClock>();",
+    "file": "Program.cs"
+  },
+  "bad_good": {
+    "bad": "builder.Services.AddSingleton<OrderCache>();\n\n// Singleton holds a scoped DbContext\npublic class OrderCache(AppDbContext db) { }",
+    "good": "builder.Services.AddScoped<OrderCache>();\n\n// Same lifetime as the DbContext it uses\npublic class OrderCache(AppDbContext db) { }",
+    "why": "A singleton keeps its dependencies forever, so the `DbContext` is shared by every request and every thread. That causes stale data and threading errors."
+  },
+  "interview": {
+    "question": "What is a captive dependency, and why is it dangerous?",
+    "answer": [
+      "A captive dependency is a short-lived service injected into a longer-lived one, like scoped into singleton.",
+      "The singleton holds the scoped instance for the app's whole life, so it is never released.",
+      "With a `DbContext`, every thread shares one instance, causing stale data and concurrency exceptions."
+    ],
+    "fix": "Match lifetimes, or create a scope with `IServiceScopeFactory` inside the singleton.",
+    "followup": "Follow-up: How does .NET catch this? Scope validation throws at startup in Development."
+  },
+  "caption": "DI lifetimes in ASP.NET Core, explained in 4 slides: transient vs scoped vs singleton, a real-world example, the captive dependency bug and a real interview question.\n\nSave this for your next .NET interview and follow @dev.clean.arch for a new topic every day.\n\nComment EBOOK to get the free interview playbook chapter.\n\n#dotnet #csharp #aspnetcore #dependencyinjection #codinginterview #softwareengineering #cleancode #backend",
+  "cta": {
+    "title": "Save this for your next .NET interview",
+    "lines": [
+      "Follow for daily .NET, React, Python, SQL and AI topics",
+      "Comment EBOOK to get the free interview playbook chapter"
+    ]
+  },
+  "code_lang": "csharp",
+  "track": "dotnet"
+}

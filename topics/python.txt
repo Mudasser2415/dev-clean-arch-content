@@ -1,0 +1,31 @@
+# python topics, basic to advanced. One per line; # lines are ignored.
+Variables and dynamic typing in Python
+Lists vs tuples vs sets
+Dictionaries in Python
+List comprehensions
+Functions, *args and **kwargs
+The mutable default argument trap
+is vs == in Python
+Exception handling with try/except
+Context managers and with
+Classes and dataclasses
+Type hints in Python
+Generators and yield
+Decorators
+Virtual environments and pip
+async/await in Python
+What is FastAPI?
+Path and query parameters in FastAPI
+Request bodies with Pydantic models
+Validation with Pydantic
+Response models and status codes in FastAPI
+Dependency injection with Depends
+Error handling with HTTPException
+async vs sync endpoints in FastAPI
+Database access with SQLAlchemy
+OAuth2 and JWT authentication in FastAPI
+Background tasks in FastAPI
+Middleware and CORS in FastAPI
+Testing FastAPI with TestClient
+Structuring a FastAPI project
+Deploying FastAPI with Uvicorn and Docker

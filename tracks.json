@@ -1,0 +1,89 @@
+{
+  "_help": "Weekly plan: one post every morning at 9:23 IST. A day can list two tracks; they alternate week by week. Each track's topics live in topics/<track>.txt, ordered basic to advanced.",
+  "schedule": {
+    "mon": "js-react",
+    "tue": "dotnet",
+    "wed": "python",
+    "thu": "sql",
+    "fri": "genai",
+    "sat": ["typescript", "microservices"],
+    "sun": ["agentic", "dotnet"]
+  },
+  "tracks": {
+    "dotnet": {
+      "name": "C# & .NET",
+      "interview": ".NET",
+      "code_langs": [
+        "csharp"
+      ],
+      "language_rules": "Code is modern C# (.NET 8 or later): C#, ASP.NET Core Web API and RESTful API design. It must compile.",
+      "hashtags": "#dotnet #csharp #aspnetcore #webapi #restapi #backend #codinginterview"
+    },
+    "microservices": {
+      "name": "Microservices",
+      "interview": "backend",
+      "code_langs": [
+        "csharp",
+        "yaml",
+        "docker",
+        "json"
+      ],
+      "language_rules": "Code is C# (.NET 8+) for services, or YAML / Dockerfile / JSON for infrastructure. Keep it realistic for .NET microservices.",
+      "hashtags": "#microservices #dotnet #systemdesign #softwarearchitecture #distributedsystems #backend"
+    },
+    "js-react": {
+      "name": "JavaScript & React",
+      "interview": "frontend",
+      "code_langs": ["javascript", "jsx"],
+      "language_rules": "Code is modern JavaScript (ES2022+) or React 18+ function components with hooks (JSX). No class components unless the topic is about them.",
+      "hashtags": "#javascript #reactjs #frontend #webdevelopment #react #codinginterview"
+    },
+    "typescript": {
+      "name": "TypeScript",
+      "interview": "TypeScript",
+      "code_langs": ["typescript", "tsx"],
+      "language_rules": "Code is TypeScript 5+ with strict mode on; use TSX only for React examples.",
+      "hashtags": "#typescript #javascript #frontend #reactjs #webdevelopment #codinginterview"
+    },
+    "python": {
+      "name": "Python & FastAPI",
+      "interview": "Python",
+      "code_langs": [
+        "python"
+      ],
+      "language_rules": "Code is Python 3.11+ with type hints. FastAPI examples use current FastAPI and Pydantic v2 syntax.",
+      "hashtags": "#python #fastapi #backend #pythonprogramming #api #codinginterview"
+    },
+    "sql": {
+      "name": "SQL Server",
+      "interview": "SQL",
+      "code_langs": [
+        "tsql"
+      ],
+      "language_rules": "Code is T-SQL for Microsoft SQL Server 2019 or later. Use realistic table names like Orders, Customers, Employees.",
+      "hashtags": "#sql #sqlserver #tsql #database #dataengineering #codinginterview"
+    },
+    "genai": {
+      "name": "Gen AI & LLMs",
+      "interview": "AI engineer",
+      "code_langs": [
+        "python",
+        "csharp",
+        "json"
+      ],
+      "language_rules": "Code is Python 3.11+ (official OpenAI or Anthropic SDKs, or plain HTTP) or C# with Microsoft.Extensions.AI. Only use APIs you are certain exist; prefer simple, conceptual code.",
+      "hashtags": "#generativeai #llm #ai #promptengineering #rag #aiengineering"
+    },
+    "agentic": {
+      "name": "Agentic AI",
+      "interview": "AI engineer",
+      "code_langs": [
+        "python",
+        "csharp",
+        "json"
+      ],
+      "language_rules": "Code is Python 3.11+ or C#. Show agent concepts (tool calling, agent loop, MCP) with simple, framework-light code. Only use APIs you are certain exist.",
+      "hashtags": "#agenticai #aiagents #llm #mcp #ai #aiengineering"
+    }
+  }
+}

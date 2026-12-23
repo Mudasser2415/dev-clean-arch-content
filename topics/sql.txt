@@ -1,0 +1,31 @@
+# sql topics, basic to advanced. One per line; # lines are ignored.
+SELECT, WHERE and ORDER BY
+Primary keys and foreign keys
+INNER JOIN vs LEFT JOIN
+GROUP BY and HAVING
+WHERE vs HAVING
+NULL handling: IS NULL, ISNULL and COALESCE
+DELETE vs TRUNCATE vs DROP
+UNION vs UNION ALL
+Subqueries vs JOINs
+CTEs with WITH
+Window functions: ROW_NUMBER
+RANK vs DENSE_RANK
+Clustered vs non-clustered indexes
+Covering indexes with INCLUDE
+SARGable queries
+Reading execution plans
+Stored procedures vs inline SQL
+Parameterized queries and SQL injection
+Transactions and ACID
+Isolation levels in SQL Server
+Deadlocks
+Temp tables vs table variables
+Views in SQL Server
+Triggers and when to avoid them
+Normalization: 1NF, 2NF and 3NF
+Pagination: OFFSET FETCH vs keyset
+MERGE and upserts
+JSON in SQL Server
+Finding the Nth highest salary
+Parameter sniffing

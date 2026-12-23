@@ -1,0 +1,23 @@
+# microservices topics, basic to advanced. One per line; # lines are ignored.
+Monolith vs microservices
+When NOT to use microservices
+Bounded contexts and service boundaries
+Database per service
+Synchronous vs asynchronous communication
+API Gateway pattern
+Service discovery
+Message brokers: RabbitMQ basics
+Publish/subscribe with integration events
+Idempotent message consumers
+Outbox pattern
+Saga pattern for distributed transactions
+Circuit breaker with Polly
+Retries with exponential backoff
+Correlation IDs and centralized logging
+Distributed tracing with OpenTelemetry
+Containerizing a .NET service with Docker
+Kubernetes basics for .NET developers
+Readiness and liveness probes
+gRPC vs REST between services
+Eventual consistency
+.NET Aspire for microservices

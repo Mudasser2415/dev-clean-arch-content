@@ -1,0 +1,33 @@
+# js-react topics, basic to advanced. One per line; # lines are ignored.
+var vs let vs const
+Primitive vs reference types in JavaScript
+== vs ===
+Truthy and falsy values
+Arrow functions vs regular functions
+Scope and hoisting
+Closures
+The this keyword
+Array methods: map, filter and reduce
+Destructuring and the spread operator
+Optional chaining and nullish coalescing
+Promises
+async/await in JavaScript
+The event loop
+ES modules: import and export
+Debounce vs throttle
+What is React? Components and JSX
+Props vs state
+The useState hook
+useEffect and its dependency array
+Lists and keys in React
+Controlled vs uncontrolled inputs
+Lifting state up
+The useRef hook
+useMemo vs useCallback
+Custom hooks
+Context API and prop drilling
+React.memo and unnecessary re-renders
+Fetching data: useEffect vs TanStack Query
+Error boundaries
+Code splitting with lazy and Suspense
+React Server Components basics

@@ -1,0 +1,17 @@
+# typescript topics, basic to advanced. One per line; # lines are ignored.
+Why TypeScript?
+Basic types and type inference
+type vs interface
+Union and intersection types
+Literal types
+any vs unknown vs never
+Type narrowing and type guards
+Optional and readonly properties
+Generics in TypeScript
+Utility types: Partial, Pick and Omit
+Record and keyof
+Typing React props and hooks
+Discriminated unions
+Strict mode in tsconfig
+The satisfies operator
+Mapped and conditional types

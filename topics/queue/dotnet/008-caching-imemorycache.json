@@ -1,0 +1,53 @@
+{
+  "handle": "@dev.clean.arch",
+  "series": "C# & .NET Daily",
+  "topic": "Caching with IMemoryCache",
+  "cover": {
+    "kicker": "ASP.NET CORE PERFORMANCE",
+    "title": "Caching in .NET",
+    "highlight": "explained in 4 slides",
+    "subtitle": "Definition · Real-world example · Bad vs good code · Interview question"
+  },
+  "definition": {
+    "text": "Caching stores the result of slow work, like a database query, so the next request gets it instantly from memory. `IMemoryCache` keeps that data inside your app's own process.",
+    "points": [
+      "Fast reads with no database round trip",
+      "Always set an expiration",
+      "Data is lost when the app restarts",
+      "Each server has its own separate copy"
+    ],
+    "title": "What is caching with IMemoryCache?"
+  },
+  "example": {
+    "analogy_title": "The kitchen counter",
+    "analogy": "You keep salt and oil on the counter because you use them all day, and the rest in the storeroom. The counter is your cache; the storeroom is your database.",
+    "caption": "In production: caching a product for 5 minutes",
+    "code": "var product = await _cache.GetOrCreateAsync(\n    $\"product:{id}\", async entry =>\n    {\n        entry.AbsoluteExpirationRelativeToNow =\n            TimeSpan.FromMinutes(5);\n        return await _db.Products.FindAsync(id);\n    });",
+    "file": "ProductService.cs"
+  },
+  "bad_good": {
+    "bad": "_cache.Set($\"product:{id}\", product);\n// never expires: stale data, growing memory",
+    "good": "_cache.Set($\"product:{id}\", product,\n    TimeSpan.FromMinutes(5));\n// expires: fresh data, bounded memory",
+    "why": "Without expiration, price changes in the database never reach users, and the cache keeps growing until memory runs out."
+  },
+  "interview": {
+    "question": "When would you use IDistributedCache instead of IMemoryCache?",
+    "answer": [
+      "When the app runs on several servers, each `IMemoryCache` holds different data, so users see inconsistent results.",
+      "A distributed cache like Redis is shared by all servers and survives app restarts.",
+      "The trade-off is a network call, slower than in-process memory."
+    ],
+    "fix": "One server: `IMemoryCache`. Many servers: Redis, or `HybridCache` for both layers.",
+    "followup": "Follow-up: What is cache stampede? Many requests rebuilding the same expired entry at once."
+  },
+  "caption": "Caching with IMemoryCache in ASP.NET Core, explained in 4 slides: what to cache, a real-world example, the missing-expiration bug and a real interview question.\n\nSave this for your next .NET interview and follow @dev.clean.arch for a new topic every day.\n\nComment EBOOK to get the free interview playbook chapter.\n\n#dotnet #csharp #aspnetcore #caching #redis #codinginterview #performance #systemdesign",
+  "cta": {
+    "title": "Save this for your next .NET interview",
+    "lines": [
+      "Follow for daily .NET, React, Python, SQL and AI topics",
+      "Comment EBOOK to get the free interview playbook chapter"
+    ]
+  },
+  "code_lang": "csharp",
+  "track": "dotnet"
+}

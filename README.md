@@ -1,4 +1,4 @@
-# @dev.clean.arch carousel kit
+# @dev.clean.arch carousel kit (multi-track)
 
 Every topic becomes 6 Instagram slides (1080×1350) plus a PDF version for LinkedIn and a ready-made caption:
 
@@ -44,22 +44,33 @@ After that, it runs automatically every day at **6:53 pm IST**. To change the ti
 
 ---
 
-## How daily posting works (fully automatic)
+## How posting works (fully automatic, every morning)
 
-Every day at 6:53 pm IST the workflow:
+The workflow runs every day at **9:23 am IST**. Each run:
 
-1. **Picks a topic.** A hand-written JSON in `topics/queue/` always goes first. Otherwise it takes the next line from `topics/topics.txt` that isn't in `topics/posted.txt` yet.
-2. **Writes the carousel with AI**, using free GitHub Models (`openai/gpt-4.1`) with the repository's built-in token, so there's no extra key or cost.
-3. **Checks the result:** every field is present, code lines fit, and each slide is rendered and measured. If anything is too long, the AI gets the exact problem and fixes it (up to 4 tries). If it still fails, nothing is posted that day and GitHub emails you.
-4. **Renders and publishes** the carousel to Instagram.
-5. **Records it** in `topics/posted.txt` (date | topic) and saves the content in `topics/done/`.
+1. **Picks the track** for that weekday from `tracks.json`:
 
-You don't need to do anything day to day. Optional:
+   | Day | Track |
+   |---|---|
+   | Mon | JavaScript & React |
+   | Tue | C# & .NET |
+   | Wed | Python & FastAPI |
+   | Thu | SQL Server |
+   | Fri | Gen AI & LLMs |
+   | Sat | TypeScript / Microservices (alternate weeks) |
+   | Sun | Agentic AI / C# & .NET (alternate weeks) |
 
-- **Change topics:** edit `topics/topics.txt`. Add, delete or reorder lines.
-- **Check quality:** look at the posts each week. If one is wrong, delete it on Instagram and fix the topic.
-- **Better writing:** add a repository secret `ANTHROPIC_API_KEY` (from console.anthropic.com, paid per use, a few rupees per carousel). The generator then uses Claude instead of GitHub Models.
-- **Hand-written post:** put a JSON (format: `topics/example.json`) in `topics/queue/` and it goes out next.
+2. **Picks the next topic** in that track: a hand-written JSON in `topics/queue/<track>/` first, otherwise the next line of `topics/<track>.txt`. Each list is ordered from basic to advanced.
+3. **Writes the carousel with AI** (free GitHub Models, `openai/gpt-4.1`) in that track's language: C#, JavaScript/JSX, TypeScript, Python, T-SQL and so on.
+4. **Checks the result:** every field is present, code lines fit, and each slide is rendered and measured. If anything is too long, the AI fixes it (up to 4 tries). If it still fails, that slot is skipped and GitHub emails you.
+5. **Publishes** to Instagram and records it in `topics/posted.txt` (date | track | topic).
+
+If a track runs out of topics, its days use the track with the most topics left, so posting never stops while topics remain. To see what's left, run `python generate.py status`.
+
+**Change the plan:** edit `schedule` in `tracks.json`. Track ids: dotnet, microservices, js-react, typescript, python, sql, genai, agentic.
+**Change topics:** edit `topics/<track>.txt`. Add, delete or reorder lines.
+**Post a specific track now:** in the Actions tab, click Run workflow and type the track id.
+**Better writing:** add an `ANTHROPIC_API_KEY` repository secret (paid per use) to switch from GitHub Models to Claude.
 
 ## Maintenance
 
