@@ -96,23 +96,32 @@ Accuracy rules (most important):
 
 # ---------------------------------------------------------------- AI providers
 def http_json(url: str, body: dict, headers: dict) -> dict:
+    """POST JSON and return the parsed reply. Retries rate limits, server errors and
+    empty or non-JSON replies (GitHub Models sometimes answers 200 with an empty body)."""
     req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json", **headers})
-    for attempt in range(4):
+    last = ""
+    for attempt in range(5):
+        wait = 20 * (attempt + 1)
         try:
             with urllib.request.urlopen(req, timeout=180) as r:
-                return json.loads(r.read())
+                raw = r.read().decode("utf-8", errors="replace")
+                try:
+                    return json.loads(raw)
+                except json.JSONDecodeError:
+                    last = f"HTTP {r.status}, non-JSON reply: {raw[:300]!r}"
         except urllib.error.HTTPError as e:
             msg = e.read().decode(errors="replace")[:500]
-            if e.code in (429, 500, 502, 503, 529) and attempt < 3:
-                time.sleep(30 * (attempt + 1))
-                continue
-            sys.exit(f"AI provider error {e.code}: {msg}")
-        except urllib.error.URLError as e:
-            if attempt < 3:
-                time.sleep(10)
-                continue
-            sys.exit(f"Could not reach AI provider: {e}")
-    sys.exit("AI provider kept failing")
+            last = f"HTTP {e.code}: {msg}"
+            if e.code not in (408, 429, 500, 502, 503, 504, 529):
+                sys.exit(f"AI provider error {last}")
+            retry_after = e.headers.get("retry-after") if e.headers else None
+            if retry_after and retry_after.isdigit():
+                wait = min(int(retry_after) + 1, 300)
+        except (urllib.error.URLError, TimeoutError) as e:
+            last = f"network error: {e}"
+        print(f"  AI call attempt {attempt + 1} failed ({last}); retrying in {wait}s", file=sys.stderr)
+        time.sleep(wait)
+    raise RuntimeError(f"AI provider kept failing: {last}")
 
 
 def ask_ai(messages: list[dict]) -> str:
@@ -128,11 +137,19 @@ def ask_ai(messages: list[dict]) -> str:
     token = os.environ.get("GITHUB_TOKEN")
     if not token:
         sys.exit("No AI provider: set ANTHROPIC_API_KEY, or run in GitHub Actions with `models: read`.")
-    res = http_json("https://models.github.ai/inference/chat/completions",
-                    {"model": os.environ.get("GITHUB_MODEL", "openai/gpt-4.1"), "messages": messages,
-                     "temperature": 0.4, "response_format": {"type": "json_object"}},
-                    {"Authorization": f"Bearer {token}"})
-    return res["choices"][0]["message"]["content"]
+    primary = os.environ.get("GITHUB_MODEL", "openai/gpt-4.1")
+    models = [primary] + [m for m in ("openai/gpt-4.1-mini", "openai/gpt-4o") if m != primary]
+    for i, model in enumerate(models):
+        try:
+            res = http_json("https://models.github.ai/inference/chat/completions",
+                            {"model": model, "messages": messages,
+                             "temperature": 0.4, "response_format": {"type": "json_object"}},
+                            {"Authorization": f"Bearer {token}", "Accept": "application/json"})
+            return res["choices"][0]["message"]["content"]
+        except (RuntimeError, KeyError, IndexError, TypeError) as e:
+            if i == len(models) - 1:
+                sys.exit(f"All GitHub models failed. Last error: {e}")
+            print(f"  {model} failed ({e}); trying {models[i + 1]}", file=sys.stderr)
 
 
 def mock_reply(messages: list[dict]) -> str:
@@ -325,6 +342,8 @@ def mark(json_path: str, track_id: str, source: str) -> None:
     line = data.get("source_line") or data["topic"]
     with open(TOPICS / "posted.txt", "a", encoding="utf-8") as f:
         f.write(f"{now_ist():%Y-%m-%d %H:%M} | {track_id} | {line}\n")
+    # the evening Reel job turns this topic into a Reel
+    (TOPICS / "latest.txt").write_text((done / p.name).relative_to(ROOT).as_posix() + "\n", encoding="utf-8")
 
 
 def status() -> None:
