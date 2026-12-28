@@ -1,0 +1,9 @@
+var vs let vs const in JavaScript, explained in 4 slides: scope differences, hoisting, loop closure gotchas, and the Temporal Dead Zone (TDZ).
+
+Understanding how variables are scoped and hoisted is crucial for writing bug-free code and answering fundamental frontend interview questions.
+
+Save this for your next frontend interview and follow @dev.clean.arch for a new topic every day.
+
+Comment EBOOK to get the free interview playbook chapter.
+
+#javascript #reactjs #frontend #webdevelopment #react #codinginterview #softwareengineering #cleancode

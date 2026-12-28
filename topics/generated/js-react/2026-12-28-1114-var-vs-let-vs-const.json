@@ -1,0 +1,54 @@
+{
+  "handle": "@dev.clean.arch",
+  "series": "JavaScript & React Daily",
+  "topic": "var vs let vs const",
+  "cover": {
+    "kicker": "JAVASCRIPT BASICS",
+    "title": "var vs let vs const",
+    "highlight": "explained in 4 slides",
+    "subtitle": "Definition · Real-world example · Bad vs good code · Interview question"
+  },
+  "definition": {
+    "text": "JavaScript variable declarations differ in scope, hoisting, and re-assignment rules. `var` is function-scoped and hoisted with `undefined`, while `let` and `const` are block-scoped and live in the Temporal Dead Zone until declared.",
+    "points": [
+      "`var`: function-scoped, re-assignable, hoisted as `undefined`",
+      "`let`: block-scoped, re-assignable, no uninitialized access",
+      "`const`: block-scoped, read-only binding reference",
+      "`const` objects can still mutate internal properties"
+    ],
+    "title": "How do scope and mutability differ?"
+  },
+  "example": {
+    "analogy_title": "Name tags and labels",
+    "analogy": "`var` is like a sticky note valid anywhere in the building. `let` is a pencil label valid only inside one room. `const` is a permanent box label: you cannot rename the box, but you can swap items inside.",
+    "caption": "In production: block scoping and function scoping",
+    "code": "function demo() {\n  if (true) {\n    var a = 10; // function-scoped\n    const b = 20; // block-scoped\n  }\n  console.log(a); // 10 (escapes block)\n  // console.log(b); // ReferenceError\n}",
+    "file": "scope.js"
+  },
+  "bad_good": {
+    "bad": "// var leaks binding across loop iterations\nfor (var i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 100);\n}\n// Prints: 3, 3, 3",
+    "good": "// let creates a fresh binding per iteration\nfor (let i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 100);\n}\n// Prints: 0, 1, 2",
+    "why": "`var` shares a single function-scoped variable across all loop iterations, whereas `let` creates a new block-scoped binding for every iteration of the loop."
+  },
+  "interview": {
+    "question": "What is the Temporal Dead Zone (TDZ) in JavaScript?",
+    "answer": [
+      "The TDZ is the region of a block where a `let` or `const` variable exists but cannot be accessed.",
+      "Accessing a `let` or `const` variable before its initialization line throws an explicit `ReferenceError`.",
+      "Unlike `var` which initializes as `undefined` when hoisted, `let` and `const` remain uninitialized during TDZ."
+    ],
+    "fix": "Always declare variables at the top of their scope before referencing them in code.",
+    "followup": "Follow-up: Does `const` prevent object mutation? No, `const` prevents re-assigning the binding, not mutating nested properties."
+  },
+  "caption": "var vs let vs const in JavaScript, explained in 4 slides: scope differences, hoisting, loop closure gotchas, and the Temporal Dead Zone (TDZ).\n\nUnderstanding how variables are scoped and hoisted is crucial for writing bug-free code and answering fundamental frontend interview questions.\n\nSave this for your next frontend interview and follow @dev.clean.arch for a new topic every day.\n\nComment EBOOK to get the free interview playbook chapter.\n\n#javascript #reactjs #frontend #webdevelopment #react #codinginterview #softwareengineering #cleancode",
+  "cta": {
+    "title": "Save this for your next frontend interview",
+    "lines": [
+      "Follow for daily .NET, React, Python, SQL and AI topics",
+      "Comment EBOOK to get the free interview playbook chapter"
+    ]
+  },
+  "code_lang": "javascript",
+  "track": "js-react",
+  "source_line": "var vs let vs const"
+}
