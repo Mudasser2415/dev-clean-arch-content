@@ -1,1 +1,2 @@
 2026-12-28 11:15 | js-react | var vs let vs const
+2026-12-29 05:05 | dotnet | DI lifetimes in .NET
