@@ -124,31 +124,64 @@ def http_json(url: str, body: dict, headers: dict) -> dict:
     raise RuntimeError(f"AI provider kept failing: {last}")
 
 
+GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta/openai"
+
+
+def gemini_models(key: str) -> list[str]:
+    """Models to try, best first. GEMINI_MODEL wins; otherwise pick the newest stable Flash models."""
+    if os.environ.get("GEMINI_MODEL"):
+        return [os.environ["GEMINI_MODEL"]]
+    names = []
+    try:
+        req = urllib.request.Request(f"{GEMINI_BASE}/models", headers={"Authorization": f"Bearer {key}"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            names = [m["id"].split("/")[-1] for m in json.loads(r.read()).get("data", [])]
+    except Exception as e:  # listing is a convenience; fall back to known names
+        print(f"  could not list Gemini models ({e})", file=sys.stderr)
+    skip = ("image", "tts", "audio", "live", "embedding", "vision", "exp", "learnlm", "thinking")
+
+    def version(n: str) -> tuple:
+        m = re.search(r"gemini-(\d+)(?:\.(\d+))?", n)
+        return (int(m.group(1)), int(m.group(2) or 0)) if m else (0, 0)
+
+    flash = [n for n in names if n.startswith("gemini-") and "flash" in n and not any(k in n for k in skip)]
+    # stable before preview, full Flash before Flash-Lite, newest version first
+    flash.sort(key=lambda n: ("preview" in n, "lite" in n, tuple(-x for x in version(n))))
+    return (flash[:3] or []) + [m for m in ("gemini-flash-latest", "gemini-2.5-flash") if m not in flash[:3]]
+
+
 def ask_ai(messages: list[dict]) -> str:
-    provider = os.environ.get("LLM_PROVIDER") or ("anthropic" if os.environ.get("ANTHROPIC_API_KEY") else "github")
+    provider = os.environ.get("LLM_PROVIDER") or (
+        "gemini" if os.environ.get("GEMINI_API_KEY") else
+        "anthropic" if os.environ.get("ANTHROPIC_API_KEY") else "")
     if provider == "mock":
         return mock_reply(messages)
     if provider == "anthropic":
         res = http_json("https://api.anthropic.com/v1/messages",
-                        {"model": os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5-5"), "max_tokens": 4000,
+                        {"model": os.environ.get("ANTHROPIC_MODEL", "claude-haiku-5-5"), "max_tokens": 4000,
                          "system": messages[0]["content"], "messages": messages[1:]},
                         {"x-api-key": os.environ["ANTHROPIC_API_KEY"], "anthropic-version": "2023-06-01"})
         return "".join(b.get("text", "") for b in res["content"])
-    token = os.environ.get("GITHUB_TOKEN")
-    if not token:
-        sys.exit("No AI provider: set ANTHROPIC_API_KEY, or run in GitHub Actions with `models: read`.")
-    primary = os.environ.get("GITHUB_MODEL", "openai/gpt-4.1")
-    models = [primary] + [m for m in ("openai/gpt-4.1-mini", "openai/gpt-4o") if m != primary]
+    if provider != "gemini":
+        sys.exit("No AI provider configured. Add a GEMINI_API_KEY secret (free, from aistudio.google.com) "
+                 "and pass it to this step. Note: GitHub Models was retired by GitHub on 30 July 2026.")
+    key = os.environ["GEMINI_API_KEY"]
+    models = gemini_models(key)
     for i, model in enumerate(models):
+        body = {"model": model, "messages": messages, "temperature": 0.4,
+                "response_format": {"type": "json_object"}}
         try:
-            res = http_json("https://models.github.ai/inference/chat/completions",
-                            {"model": model, "messages": messages,
-                             "temperature": 0.4, "response_format": {"type": "json_object"}},
-                            {"Authorization": f"Bearer {token}", "Accept": "application/json"})
+            try:
+                res = http_json(f"{GEMINI_BASE}/chat/completions", body, {"Authorization": f"Bearer {key}"})
+            except SystemExit as e:  # 400 for an option this model doesn't take: retry once without JSON mode
+                if "400" not in str(e):
+                    raise
+                body.pop("response_format")
+                res = http_json(f"{GEMINI_BASE}/chat/completions", body, {"Authorization": f"Bearer {key}"})
             return res["choices"][0]["message"]["content"]
-        except (RuntimeError, KeyError, IndexError, TypeError) as e:
+        except (RuntimeError, KeyError, IndexError, TypeError, SystemExit) as e:
             if i == len(models) - 1:
-                sys.exit(f"All GitHub models failed. Last error: {e}")
+                sys.exit(f"All Gemini models failed. Last error: {e}")
             print(f"  {model} failed ({e}); trying {models[i + 1]}", file=sys.stderr)
 
 
