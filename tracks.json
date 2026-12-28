@@ -4,81 +4,161 @@
     "mon": "js-react",
     "tue": "dotnet",
     "wed": "python",
-    "thu": ["sql", "aws"],
-    "fri": ["genai", "devops"],
-    "sat": ["typescript", "microservices"],
-    "sun": ["agentic", "dotnet"]
+    "thu": [
+      "sql",
+      "aws"
+    ],
+    "fri": [
+      "genai",
+      "devops"
+    ],
+    "sat": [
+      "typescript",
+      "microservices"
+    ],
+    "sun": [
+      "agentic",
+      "dotnet"
+    ]
   },
   "tracks": {
     "dotnet": {
       "name": "C# & .NET",
       "interview": ".NET",
-      "code_langs": ["csharp"],
+      "code_langs": [
+        "csharp"
+      ],
       "language_rules": "Code is modern C# 14 on .NET 10 (LTS): C#, ASP.NET Core Web API and RESTful API design. It must compile. Prefer current features (primary constructors, collection expressions, the field keyword) where they fit naturally.",
-      "hashtags": "#dotnet #csharp #aspnetcore #webapi #restapi #backend #codinginterview"
+      "hashtags": "#dotnet #csharp #aspnetcore #webapi #restapi #backend #codinginterview",
+      "book": "csharp"
     },
     "microservices": {
       "name": "Microservices",
       "interview": "backend",
-      "code_langs": ["csharp", "yaml", "docker", "json"],
+      "code_langs": [
+        "csharp",
+        "yaml",
+        "docker",
+        "json"
+      ],
       "language_rules": "Code is C# 14 on .NET 10 (LTS) for services, or YAML / Dockerfile / JSON for infrastructure. Keep it realistic for .NET microservices.",
-      "hashtags": "#microservices #dotnet #systemdesign #softwarearchitecture #distributedsystems #backend"
+      "hashtags": "#microservices #dotnet #systemdesign #softwarearchitecture #distributedsystems #backend",
+      "book": [
+        "webapi",
+        "csharp"
+      ]
     },
     "js-react": {
       "name": "JavaScript & React",
       "interview": "frontend",
-      "code_langs": ["javascript", "jsx"],
+      "code_langs": [
+        "javascript",
+        "jsx"
+      ],
       "language_rules": "Code is modern JavaScript (ES2022+) or React 18+ function components with hooks (JSX). No class components unless the topic is about them.",
-      "hashtags": "#javascript #reactjs #frontend #webdevelopment #react #codinginterview"
+      "hashtags": "#javascript #reactjs #frontend #webdevelopment #react #codinginterview",
+      "book": "react"
     },
     "typescript": {
       "name": "TypeScript",
       "interview": "TypeScript",
-      "code_langs": ["typescript", "tsx"],
+      "code_langs": [
+        "typescript",
+        "tsx"
+      ],
       "language_rules": "Code is TypeScript 5+ with strict mode on; use TSX only for React examples.",
-      "hashtags": "#typescript #javascript #frontend #reactjs #webdevelopment #codinginterview"
+      "hashtags": "#typescript #javascript #frontend #reactjs #webdevelopment #codinginterview",
+      "book": "react"
     },
     "python": {
       "name": "Python & FastAPI",
       "interview": "Python",
-      "code_langs": ["python"],
+      "code_langs": [
+        "python"
+      ],
       "language_rules": "Code is Python 3.11+ with type hints. FastAPI examples use current FastAPI and Pydantic v2 syntax.",
-      "hashtags": "#python #fastapi #backend #pythonprogramming #api #codinginterview"
+      "hashtags": "#python #fastapi #backend #pythonprogramming #api #codinginterview",
+      "book": "python"
     },
     "sql": {
       "name": "SQL Server",
       "interview": "SQL",
-      "code_langs": ["tsql"],
+      "code_langs": [
+        "tsql"
+      ],
       "language_rules": "Code is T-SQL for Microsoft SQL Server 2019 or later. Use realistic table names like Orders, Customers, Employees.",
       "hashtags": "#sql #sqlserver #tsql #database #dataengineering #codinginterview"
     },
     "genai": {
       "name": "Gen AI & LLMs",
       "interview": "AI engineer",
-      "code_langs": ["python", "csharp", "json"],
+      "code_langs": [
+        "python",
+        "csharp",
+        "json"
+      ],
       "language_rules": "Code is Python 3.11+ (official OpenAI or Anthropic SDKs, or plain HTTP) or C# on .NET 10 with Microsoft.Extensions.AI. Only use APIs you are certain exist; prefer simple, conceptual code.",
       "hashtags": "#generativeai #llm #ai #promptengineering #rag #aiengineering"
     },
     "agentic": {
       "name": "Agentic AI",
       "interview": "AI engineer",
-      "code_langs": ["python", "csharp", "json"],
+      "code_langs": [
+        "python",
+        "csharp",
+        "json"
+      ],
       "language_rules": "Code is Python 3.11+ or C#. Show agent concepts (tool calling, agent loop, MCP) with simple, framework-light code. Only use APIs you are certain exist.",
       "hashtags": "#agenticai #aiagents #llm #mcp #ai #aiengineering"
     },
     "aws": {
       "name": "AWS Cloud",
       "interview": "cloud",
-      "code_langs": ["yaml", "json", "bash", "csharp", "python"],
+      "code_langs": [
+        "yaml",
+        "json",
+        "bash",
+        "csharp",
+        "python"
+      ],
       "language_rules": "Code is AWS CLI (bash), CloudFormation YAML, IAM policy JSON, or the AWS SDK for .NET (C#) or boto3 (Python). Use only real AWS services, CLI commands, resource types and SDK methods.",
       "hashtags": "#aws #cloudcomputing #awscloud #devops #serverless #cloudengineer"
     },
     "devops": {
       "name": "DevOps",
       "interview": "DevOps",
-      "code_langs": ["yaml", "docker", "bash", "terraform", "json"],
+      "code_langs": [
+        "yaml",
+        "docker",
+        "bash",
+        "terraform",
+        "json"
+      ],
       "language_rules": "Code is a Dockerfile, GitHub Actions or Kubernetes YAML, Terraform (HCL), or bash. Use real, current syntax (GitHub Actions v4 actions, Kubernetes apps/v1, Terraform 1.x).",
       "hashtags": "#devops #docker #kubernetes #cicd #githubactions #terraform"
+    }
+  },
+  "books": {
+    "_help": "One entry per e-book. 'keyword' is what people comment to get it (set the same keyword in ManyChat). Set 'live' to true when the book and its ManyChat automation are ready; until then posts in its tracks show a follow line instead. A track's 'book' may be a list: the first live book is used.",
+    "csharp": {
+      "title": "C# Complete Interview Playbook",
+      "keyword": "CSHARP",
+      "live": true
+    },
+    "webapi": {
+      "title": "Web API & REST Interview Playbook",
+      "keyword": "WEBAPI",
+      "live": false
+    },
+    "react": {
+      "title": "React Interview Playbook",
+      "keyword": "REACT",
+      "live": false
+    },
+    "python": {
+      "title": "Python Interview Playbook",
+      "keyword": "PYTHON",
+      "live": false
     }
   }
 }

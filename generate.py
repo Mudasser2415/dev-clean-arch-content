@@ -47,15 +47,50 @@ def slug(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:60]
 
 
+def live_book(track_id: str) -> dict | None:
+    """The e-book this track promotes: the first live one in its 'book' entry, else None."""
+    books = CONFIG.get("books", {})
+    ids = TRACKS[track_id].get("book") or []
+    for bid in [ids] if isinstance(ids, str) else ids:
+        b = books.get(bid)
+        if b and b.get("live"):
+            return b
+    return None
+
+
+def cta_line(track_id: str) -> str:
+    b = live_book(track_id)
+    if b:
+        return f"Comment {b['keyword']} and I'll DM you free chapters of the {b['title']}."
+    return "Turn on post notifications so you don't miss tomorrow's topic."
+
+
 def branding(track_id: str) -> dict:
     tr = TRACKS[track_id]
+    b = live_book(track_id)
+    second = (f"Comment {b['keyword']} for free chapters of the {b['title']}" if b
+              else "Turn on notifications for tomorrow's topic")
     return {
         "handle": HANDLE,
         "series": f"{tr['name']} Daily",
         "cta": {"title": f"Save this for your next {tr['interview']} interview",
-                "lines": ["Follow for daily .NET, React, Python, SQL and AI topics",
-                          "Comment EBOOK to get the free interview playbook chapter"]},
+                "lines": ["Follow for daily .NET, React, Python, SQL and AI topics", second]},
     }
+
+
+COMMENT_LINE = re.compile(r"^\s*(?:\W\s*)?(?:comment|turn on post notifications)\b.*$", re.I | re.M)
+
+
+def apply_cta(t: dict, track_id: str) -> dict:
+    """Set the CTA slide and the caption's comment line for this track. Works for AI and hand-written posts."""
+    t.update(branding(track_id))
+    cap = COMMENT_LINE.sub("", t.get("caption", "")).strip()
+    cap = re.sub(r"\n{3,}", "\n\n", cap)
+    paras = cap.split("\n\n")
+    tag_i = next((i for i, p in enumerate(paras) if p.lstrip().startswith("#")), len(paras))
+    paras.insert(tag_i, cta_line(track_id))
+    t["caption"] = "\n\n".join(paras)
+    return t
 
 
 def rules(track_id: str) -> str:
@@ -83,7 +118,7 @@ Length rules (they keep every slide readable on a 1080x1350 image):
 - interview.followup: starts with "Follow-up:", max 22 words.
 - cover.title: max 4 words. cover.kicker: 1-3 words in CAPITALS.
 - caption: 2-3 short paragraphs, then "Save this for your next {tr['interview']} interview and follow {HANDLE} for a new topic every day.",
-  then "Comment EBOOK to get the free interview playbook chapter.", then 6-10 hashtags such as: {tr['hashtags']}.
+  then 6-10 hashtags (do not add any "Comment ..." line; it is added automatically) such as: {tr['hashtags']}.
   Max 1,500 characters.
 - Wrap code identifiers that appear in prose in `backticks`.
 
@@ -260,7 +295,7 @@ def generate(topic: str, track_id: str) -> dict:
         reply = ask_ai(messages)
         try:
             t = parse(reply)
-            t.update(branding(track_id))  # branding is fixed; the AI can't change it
+            apply_cta(t, track_id)  # branding and the comment line are fixed; the AI can't change them
             t.setdefault("cover", {})["highlight"] = example["cover"]["highlight"]
             t["cover"]["subtitle"] = example["cover"]["subtitle"]
             t["track"] = track_id
@@ -352,6 +387,8 @@ def pick() -> None:
     ready = ready_items(track_id)
     if ready:
         source = "queue" if "queue" in ready[0].parts else "list"
+        item = json.loads(ready[0].read_text(encoding="utf-8"))
+        ready[0].write_text(json.dumps(apply_cta(item, track_id), indent=2, ensure_ascii=False), encoding="utf-8")
         output(json=ready[0].as_posix(), track=track_id, source=source)
         return
 
