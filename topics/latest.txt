@@ -1,1 +1,1 @@
-topics/done/dotnet/002-di-lifetimes.json
+topics/done/python/2026-12-30-0229-variables-and-dynamic-typing-in-python.json
