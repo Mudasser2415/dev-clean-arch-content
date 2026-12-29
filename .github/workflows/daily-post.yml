@@ -2,7 +2,9 @@ name: Daily Instagram carousel
 
 on:
   schedule:
-     - cron: "53 13 * * *"   # 7:23 pm IST, every day
+     - cron: "53 6 * 1-11 *"     # 12:23 pm IST, every day from 1 January
+     - cron: "53 6 1-28 12 *"    # 12:23 pm IST in December
+     - cron: "53 13 29-31 12 *"  # 7:23 pm IST on 29-31 December only, because Reels go out at 12:30 pm then
   workflow_dispatch:
     inputs:
       track:
