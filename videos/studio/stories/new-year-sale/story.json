@@ -1,0 +1,162 @@
+{
+ "lines": [
+  {
+   "id": "a1",
+   "cap": "This New Year sale ended five and a half hours too early.",
+   "gap": 0.45
+  },
+  {
+   "id": "b1",
+   "cap": "A store runs its biggest sale of the year. It should end at midnight, India time.",
+   "gap": 0.3
+  },
+  {
+   "id": "b2",
+   "cap": "But at 6:30 in the evening, it switches off. Right in the evening rush.",
+   "say": "But at six thirty in the evening, it switches off. Right in the evening rush.",
+   "gap": 0.6
+  },
+  {
+   "id": "c1",
+   "cap": "What went wrong? The admin page saved midnight in UTC, which is 6:30 PM. But it dropped the label, UTC.",
+   "say": "What went wrong? The admin page saved midnight in U T C, which is six thirty P M. But it dropped the label, U T C.",
+   "gap": 0.3
+  },
+  {
+   "id": "c2",
+   "cap": "So the website read 6:30 as India time, and closed the sale.",
+   "say": "So the website read six thirty as India time, and closed the sale.",
+   "gap": 0.6
+  },
+  {
+   "id": "d1",
+   "cap": "The solution is three simple rules.",
+   "gap": 0.3
+  },
+  {
+   "id": "d2",
+   "cap": "One: always save the time zone with the time.",
+   "gap": 0.25
+  },
+  {
+   "id": "d3",
+   "cap": "Two: compare times in UTC.",
+   "say": "Two: compare times in U T C.",
+   "gap": 0.25
+  },
+  {
+   "id": "d4",
+   "cap": "Three: change it to local time only when you show it.",
+   "gap": 0.55
+  },
+  {
+   "id": "e1",
+   "cap": "In code, give the end time a zone, and compare it with the current time in UTC.",
+   "say": "In code, give the end time a zone, and compare it with the current time in U T C.",
+   "gap": 0.25
+  },
+  {
+   "id": "e2",
+   "cap": "Python works out the difference for you.",
+   "gap": 0.55
+  },
+  {
+   "id": "f1",
+   "cap": "Now check the store at 6:30 PM.",
+   "say": "Now check the store at six thirty P M.",
+   "gap": 0.3
+  },
+  {
+   "id": "f2",
+   "cap": "The sale is still on, with five and a half hours left.",
+   "gap": 0.5
+  },
+  {
+   "id": "g1",
+   "cap": "One moment, the same everywhere. Happy New Year, and follow for more."
+  }
+ ],
+ "cues": [
+  [
+   "bell",
+   "a1",
+   2.2
+  ],
+  [
+   "pop",
+   "b1",
+   1.0
+  ],
+  [
+   "error",
+   "b2",
+   1.9
+  ],
+  [
+   "pop",
+   "b2",
+   3.2
+  ],
+  [
+   "pop",
+   "c1",
+   1.2
+  ],
+  [
+   "pop",
+   "c1",
+   3.2
+  ],
+  [
+   "error",
+   "c1",
+   5.0
+  ],
+  [
+   "error",
+   "c2",
+   1.8
+  ],
+  [
+   "step1",
+   "d2",
+   0
+  ],
+  [
+   "step2",
+   "d3",
+   0
+  ],
+  [
+   "step3",
+   "d4",
+   0
+  ],
+  [
+   "pop",
+   "e1",
+   1.0
+  ],
+  [
+   "pop",
+   "e1",
+   2.8
+  ],
+  [
+   "pop",
+   "e2",
+   0
+  ],
+  [
+   "pop",
+   "f1",
+   0.5
+  ],
+  [
+   "success",
+   "f2",
+   0.3
+  ]
+ ],
+ "caption": "This New Year sale ended 5½ hours too early. ⏰\n\nMidnight in India was saved as 6:30 PM in UTC. Then someone dropped the word \"UTC\".\n\n3 rules for time in code:\n1️⃣ Save the time zone with the time\n2️⃣ Compare in UTC\n3️⃣ Show local time last\n\nHas a time zone ever broken your code? 👇\n\nHappy New Year! Follow @dev.clean.arch for more.\n\n#python #timezone #coding #softwaredeveloper #programming"
+}

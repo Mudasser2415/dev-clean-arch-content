@@ -1,0 +1,43 @@
+# Reel studio for @dev.clean.arch
+
+How to make one Reel in the approved 3D style. Working example: `stories/new-year-sale`.
+
+## Steps
+1. `bash setup.sh` once per workspace.
+2. Take the story from `calendar.json`. Create `stories/<id>/story.json` and `story.js`.
+3. `python make.py stories/<id> voice`, then `python check_voice.py stories/<id>` (reads the speech back as text; fix words it mishears by changing `say`, never `cap`).
+4. `python make.py stories/<id> stills`. LOOK at `.work/sheet.jpg` and fix every flaw. Repeat until clean.
+5. `python make.py stories/<id> video` (about 4 minutes). Check 4 to 6 frames of the finished file and its length.
+6. Send the video and caption to Mudasser for approval. Nothing is queued or posted before he approves.
+7. After approval only: `python queue_reel.py <id>`.
+
+## Story shape (45 to 60 seconds, 14 or so short lines)
+- **a** hook: the surprising result, in one sentence
+- **b** real-world example with a person or company (invented) and concrete numbers
+- **c** the problem: why it happened
+- **d** the solution: d1 introduces it, d2, d3 and d4 are three steps
+- **e** the fix in code: before and after, at most 11 lines of about 38 characters
+- **f** the same situation again, now working
+- **g** one line that ends with "follow for more"; the @dev.clean.arch card appears by itself
+
+Plain, short, spoken English for Indian and global developers. Rupee amounts in Indian format. The last screen's `sub` text must say it is an example story. Never use real companies, people, logos or characters. Never claim measured results that were not measured.
+
+**Accuracy comes first.** Run the before and after code (or the logic behind it) and confirm the story's numbers and cause are right. Look up anything that may have changed (AWS, AI libraries, Kubernetes) in official docs.
+
+## story.json
+- `lines`: `id`, `cap` (caption), optional `say` (how to speak it: "six thirty P M", "U T C", "A P I" if needed), `gap` seconds after it, `who: "bot"` for the second voice
+- `cues`: `[sound, lineId, secondsAfterLineStart]`; sounds: pop, error, tick, bell, success, step1, step2, step3
+- `caption`: hook line, 2 to 4 short lines, a question, "Follow @dev.clean.arch for more.", 5 hashtags
+
+## story.js
+`STORY.scenes`: one per letter: `{id, bg, dust, shade}`. `shade`: `story` (bright 3D scene, dark bottom), `code`, or leave out for a darker top.
+`STORY.draw.<letter>(c)` returns `{h, o, rb, bo}`: HTML, HTML in front of the robot, robot `[0 confused | 1 happy, left, top, width, talking|'dizzy']`, HTML that moves with the background.
+`c.t` time, `c.st` seconds in the scene, `c.k('b2',1.5)` seconds since 1.5 s after line b2 started.
+Helpers in `engine.html`: `title, pop, div, box, phone, msg, dots, cards, codeWin, inr, es, bk, io, cl`.
+
+Canvas 1080x1920. Keep content between y 150 and 1420; captions sit at 1452 to 1660. Keep the right 100 px clear below y 1000.
+
+## Backgrounds in `bg/` (`_b` = blurred)
+desk (broken headphones, night city) · bill (printer with an endless receipt) · clock (New Year alarm clock and gifts; face centre 620,1076, radius 350) · shelf0/shelf1 (empty/full library) · rack0/rack1 (red/teal server room)
+
+Problem scenes use red (`rack0`, `shelf0`), solution scenes teal (`rack1`, `shelf1`). The hook needs an object that fits the story. Prefer an existing background. For a new one, `pip install bpy` (about 400 MB), add a scene to `scenes2.py`, preview with `OUT=/tmp python scenes2.py <name> .4 24`, then render at `1.0 52` and save as 1240x2200 JPG plus a `gblur=sigma=17` copy. Vary hooks and layouts so the videos do not look the same.

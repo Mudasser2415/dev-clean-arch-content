@@ -1,0 +1,6 @@
+model/
+.work/
+.page-*.html
+__pycache__/
+*.mp4
+bg/*_raw.png
