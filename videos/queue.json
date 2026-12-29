@@ -1,0 +1,142 @@
+[
+ {
+  "id": "throw-vs-throw-ex",
+  "status": "draft",
+  "caption": "Two extra letters can hide the real cause of a bug.\n\nSave this for later, and follow @dev.clean.arch for one tip a day.\n\n#csharp #dotnet #programming"
+ },
+ {
+  "id": "result-vs-await",
+  "status": "draft",
+  "caption": "One word that can freeze your ASP.NET Core API.\n\nSave this for later, and follow @dev.clean.arch for one tip a day.\n\n#aspnetcore #dotnet #webapi"
+ },
+ {
+  "id": "n-plus-one",
+  "status": "draft",
+  "caption": "The most common EF Core performance mistake.\n\nSave this for later, and follow @dev.clean.arch for one tip a day.\n\n#sqlserver #efcore #dotnet"
+ },
+ {
+  "id": "useeffect-loop",
+  "status": "draft",
+  "caption": "Two missing characters, endless API calls.\n\nSave this for later, and follow @dev.clean.arch for one tip a day.\n\n#reactjs #javascript #webdev"
+ },
+ {
+  "id": "ichatclient",
+  "status": "draft",
+  "caption": "Keep your .NET app free to switch AI models.\n\nSave this for later, and follow @dev.clean.arch for one tip a day.\n\n#ai #dotnet #generativeai"
+ },
+ {
+  "id": "ienumerable-iqueryable",
+  "status": "draft",
+  "caption": "IEnumerable vs IQueryable, the answer interviewers want.\n\nSave this for later, and follow @dev.clean.arch for one tip a day.\n\n#codinginterview #dotnet #softwareengineer"
+ },
+ {
+  "id": "story-01-missing-where",
+  "status": "draft",
+  "caption": "One UPDATE, 48,000 balances gone. A fictional story about a very real mistake.\n\nAlways check the row count before you commit.\n\n#sqlserver #programming #dotnet"
+ },
+ {
+  "id": "async-void",
+  "status": "draft",
+  "caption": "async void looks harmless until something fails.\n\nSave this for later, and follow @dev.clean.arch for one tip a day.\n\n#csharp #dotnet #programming"
+ },
+ {
+  "id": "httpclient",
+  "status": "draft",
+  "caption": "One line that works in testing and fails under load.\n\nSave this for later, and follow @dev.clean.arch for one tip a day.\n\n#aspnetcore #dotnet #webapi"
+ },
+ {
+  "id": "as-no-tracking",
+  "status": "draft",
+  "caption": "One line for lighter EF Core reads.\n\nSave this for later, and follow @dev.clean.arch for one tip a day.\n\n#sqlserver #efcore #dotnet"
+ },
+ {
+  "id": "index-as-key",
+  "status": "draft",
+  "caption": "key={i} works, until someone deletes a row.\n\nSave this for later, and follow @dev.clean.arch for one tip a day.\n\n#reactjs #javascript #webdev"
+ },
+ {
+  "id": "tool-calling",
+  "status": "draft",
+  "caption": "How AI agents get real answers from your code.\n\nSave this for later, and follow @dev.clean.arch for one tip a day.\n\n#ai #dotnet #generativeai"
+ },
+ {
+  "id": "di-lifetimes",
+  "status": "draft",
+  "caption": "The three service lifetimes in one short answer.\n\nSave this for later, and follow @dev.clean.arch for one tip a day.\n\n#codinginterview #dotnet #softwareengineer"
+ },
+ {
+  "id": "story-02-api-key",
+  "status": "draft",
+  "caption": ""
+ },
+ {
+  "id": "string-concat-loop",
+  "status": "draft",
+  "caption": "Joining strings in a loop? Do this instead.\n\nSave this for later, and follow @dev.clean.arch for one tip a day.\n\n#csharp #dotnet #programming"
+ },
+ {
+  "id": "captive-dependency",
+  "status": "draft",
+  "caption": "A dependency injection bug that seniors get asked about.\n\nSave this for later, and follow @dev.clean.arch for one tip a day.\n\n#aspnetcore #dotnet #webapi"
+ },
+ {
+  "id": "sargable",
+  "status": "draft",
+  "caption": "Why SQL Server ignores your index.\n\nSave this for later, and follow @dev.clean.arch for one tip a day.\n\n#sqlserver #efcore #dotnet"
+ },
+ {
+  "id": "mutating-state",
+  "status": "draft",
+  "caption": "Your state changed but the screen did not? This is why.\n\nSave this for later, and follow @dev.clean.arch for one tip a day.\n\n#reactjs #javascript #webdev"
+ },
+ {
+  "id": "what-is-rag",
+  "status": "draft",
+  "caption": "RAG explained in under a minute.\n\nSave this for later, and follow @dev.clean.arch for one tip a day.\n\n#ai #dotnet #generativeai"
+ },
+ {
+  "id": "401-vs-403",
+  "status": "draft",
+  "caption": "401 or 403? Remember it this way.\n\nSave this for later, and follow @dev.clean.arch for one tip a day.\n\n#codinginterview #dotnet #softwareengineer"
+ },
+ {
+  "id": "story-03-retry-loop",
+  "status": "draft",
+  "caption": ""
+ },
+ {
+  "id": "first-vs-single",
+  "status": "draft",
+  "caption": "First or Single? The difference matters when your data is wrong.\n\nSave this for later, and follow @dev.clean.arch for one tip a day.\n\n#csharp #dotnet #programming"
+ },
+ {
+  "id": "return-dto",
+  "status": "draft",
+  "caption": "Returning entities from your API? Check what you are really sending.\n\nSave this for later, and follow @dev.clean.arch for one tip a day.\n\n#aspnetcore #dotnet #webapi"
+ },
+ {
+  "id": "select-star",
+  "status": "draft",
+  "caption": "SELECT * is quick to type and slow to run.\n\nSave this for later, and follow @dev.clean.arch for one tip a day.\n\n#sqlserver #efcore #dotnet"
+ },
+ {
+  "id": "double-equals",
+  "status": "draft",
+  "caption": "0 == \"\" is true. Here is why that matters.\n\nSave this for later, and follow @dev.clean.arch for one tip a day.\n\n#reactjs #javascript #webdev"
+ },
+ {
+  "id": "prompt-injection",
+  "status": "draft",
+  "caption": "An email that can take control of your AI assistant.\n\nSave this for later, and follow @dev.clean.arch for one tip a day.\n\n#ai #dotnet #generativeai"
+ },
+ {
+  "id": "idempotency",
+  "status": "draft",
+  "caption": "How payment APIs stop double charges.\n\nSave this for later, and follow @dev.clean.arch for one tip a day.\n\n#codinginterview #dotnet #softwareengineer"
+ },
+ {
+  "id": "story-04-ai-bill",
+  "status": "draft",
+  "caption": ""
+ }
+]
