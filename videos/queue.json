@@ -1,0 +1,12 @@
+[
+ {
+  "id": "ai-agent-huge-bill",
+  "status": "approved",
+  "caption": "This AI agent spent ₹3,80,000 in one night. 💸\n\nIt was told to find a hotel that didn't exist, and nobody told it when to stop.\n\nGive every agent 3 limits:\n1️⃣ Maximum steps\n2️⃣ Maximum spend\n3️⃣ Ask a human when stuck\n\nWhich one would you have forgotten? 👇\n\nFollow @dev.clean.arch for more.\n\n#aiagents #agenticai #python #generativeai #softwaredeveloper"
+ },
+ {
+  "id": "rag-chatbot-refund",
+  "status": "approved",
+  "caption": "An AI chatbot promised a refund that didn't exist. 🤖\n\nThe problem: it never saw the store's real policy, so it guessed.\nThe fix: RAG. Search your documents first, then let the AI answer from them.\n\nHave you seen a chatbot make something up? Tell me below 👇\n\nFollow @dev.clean.arch for more.\n\n#generativeai #rag #python #aiagents #softwaredeveloper"
+ }
+]

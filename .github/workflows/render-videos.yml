@@ -1,0 +1,31 @@
+name: Render videos
+on:
+  workflow_dispatch:
+    inputs:
+      ids: {description: 'Video ids from tips.json, separated by spaces', required: true}
+permissions: {contents: write}
+concurrency: {group: videos}
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults: {run: {working-directory: videos}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -r requirements.txt && sudo apt-get update && sudo apt-get install -y ffmpeg
+      - uses: actions/cache@v4
+        id: voice
+        with: {path: videos/model, key: kokoro-v1_0}
+      - if: steps.voice.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p model
+          curl -fL --retry 3 https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-multi-lang-v1_0.tar.bz2 | tar xj -C model
+      - run: python render.py $IDS
+        env: {IDS: '${{ inputs.ids }}'}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add out
+          git diff --cached --quiet || (git commit -m "Render videos" && git pull --rebase && git push)

@@ -1,0 +1,3 @@
+model/
+.tmp/
+__pycache__/
