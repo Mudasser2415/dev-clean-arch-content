@@ -1,0 +1,54 @@
+{
+  "handle": "@dev.clean.arch",
+  "series": "Python & FastAPI Daily",
+  "topic": "Variables and dynamic typing in Python",
+  "cover": {
+    "kicker": "PYTHON CORE",
+    "title": "Variables & Dynamic Typing",
+    "highlight": "explained in 4 slides",
+    "subtitle": "Definition · Real-world example · Bad vs good code · Interview question"
+  },
+  "definition": {
+    "text": "Python variables are not memory containers holding data; they are reference labels attached to objects in heap memory. Types belong to the objects themselves, not the variable names, allowing variables to be rebound to different types at runtime.",
+    "points": [
+      "Variables are name tags bound to heap objects",
+      "Types belong to objects, not variable names",
+      "Rebinding updates references without mutating existing data",
+      "Type hints add static safety without runtime enforcement"
+    ],
+    "title": "How do variables work in Python?"
+  },
+  "example": {
+    "analogy_title": "Luggage name tags",
+    "analogy": "A variable is like a sticky luggage tag. You can peel it off a backpack and stick it onto a suitcase. The luggage holds the contents, not the tag.",
+    "caption": "In production: reassigning references versus mutating object state",
+    "code": "x: int = 42\ny = x\nx = x + 1  # Rebinds x to a new int object\n\nitems: list[int] = [1, 2]\nalias = items\nitems.append(3)  # Mutates object; alias sees 3",
+    "file": "rebinding.py"
+  },
+  "bad_good": {
+    "bad": "# Reusing variable for different types hurts clarity\ndata = \"100\"\ndata = int(data)\ndata = [data]",
+    "good": "# Distinct variables keep types predictable and safe\nraw_id: str = \"100\"\nparsed_id: int = int(raw_id)\nid_list: list[int] = [parsed_id]",
+    "why": "Reusing one variable across multiple types breaks static analysis, degrades IDE auto-completion, and often leads to runtime `TypeError` exceptions in downstream functions."
+  },
+  "interview": {
+    "question": "Is Python statically or dynamically typed, and is it strong or weak?",
+    "answer": [
+      "Python is dynamically typed: variable types are resolved at runtime and variables can be rebound to different object types.",
+      "Python is strongly typed: it prevents implicit conversions between incompatible types, such as adding a string to an integer.",
+      "Type hints provide static checking via tools like `mypy` without changing runtime dynamic behavior or enforcing types automatically."
+    ],
+    "fix": "Use static type checkers like `mypy` and separate variables instead of rebinding them to different types.",
+    "followup": "Follow-up: How do `is` and `==` differ when inspecting variable references in Python?"
+  },
+  "caption": "Variables and dynamic typing in Python, explained in 4 slides: object references vs values, mutation pitfalls, typing clean code rules, and a classic interview question.\n\nUnderstanding that variables are labels rather than storage boxes helps prevent mutation bugs and unexpected reference leaks in production.\n\nSave this for your next Python interview and follow @dev.clean.arch for a new topic every day.\n\nTurn on post notifications so you don't miss tomorrow's topic.\n\n#python #fastapi #backend #pythonprogramming #api #codinginterview #cleancode #softwareengineering",
+  "cta": {
+    "title": "Save this for your next Python interview",
+    "lines": [
+      "Follow for daily .NET, React, Python, SQL and AI topics",
+      "Turn on notifications for tomorrow's topic"
+    ]
+  },
+  "code_lang": "python",
+  "track": "python",
+  "source_line": "Variables and dynamic typing in Python"
+}

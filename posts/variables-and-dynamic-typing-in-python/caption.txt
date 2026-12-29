@@ -1,0 +1,9 @@
+Variables and dynamic typing in Python, explained in 4 slides: object references vs values, mutation pitfalls, typing clean code rules, and a classic interview question.
+
+Understanding that variables are labels rather than storage boxes helps prevent mutation bugs and unexpected reference leaks in production.
+
+Save this for your next Python interview and follow @dev.clean.arch for a new topic every day.
+
+Turn on post notifications so you don't miss tomorrow's topic.
+
+#python #fastapi #backend #pythonprogramming #api #codinginterview #cleancode #softwareengineering
