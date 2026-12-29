@@ -73,6 +73,52 @@ elif which=='clock':
     cam((0,-5.8,1.5),(0,.2,1.06),44,(0,.1,1.1),.42)
     from bpy_extras.object_utils import world_to_camera_view as wv; S.render.resolution_x,S.render.resolution_y=930,1650; bpy.context.view_layer.update()
     for p in [(0,.1,cz),(.7,.1,cz),(0,.1,cz+.7)]: v=wv(S,S.camera,Vector(p)); print('PT',round(v.x,4),round(1-v.y,4))
+elif which=='oldserver':
+    a=src.index("    world((.012"); b=src.index("    # headphones"); exec(textwrap.dedent(src[a:b]))
+    world((.02,.026,.05),1); R=(math.pi/2,0,0)
+    box((0,2.3,2.5),(9,.1,7),mat('wall',(.085,.1,.16),.9),0)
+    def text(x,y,z,s,t,m,rot=R):
+        c=bpy.data.curves.new('t','FONT'); c.body=t; c.size=s; c.align_x='CENTER'; c.extrude=.002; f='/usr/share/fonts/opentype/inter/Inter-Bold.otf'
+        if os.path.exists(f): c.font=bpy.data.fonts.load(f)
+        o=bpy.data.objects.new('t',c); S.collection.objects.link(o); o.location=(x,y,z); o.rotation_euler=rot; c.materials.append(m)
+    body=mat('body',(.07,.08,.105),.42,.2,coat=.2); bay=mat('bay',(.02,.023,.032),.5); trim=mat('tr',(.2,.22,.27),.4,.5); on=mat('on',(0,0,0),1,em=(.1,1,.5),es=9); act=mat('act',(0,0,0),1,em=(1,.5,.1),es=5)
+    ink=mat('ink',(.03,.03,.05),.8); red=mat('red',(.7,.05,.03),.7); pap=mat('pap',(.8,.77,.68),.8)
+    # server
+    box((0,.45,1.0),(1.22,1.5,1.9),body,.05); box((0,-.31,1.0),(1.08,.03,1.76),bay,.012)
+    for i in range(4):
+        z=1.66-i*.2; box((0,-.335,z),(.98,.04,.165),trim,.012); box((-.1,-.36,z),(.62,.012,.03),bay,.004); sph((.36,-.36,z),.016,on if i%2==0 else act); sph((.42,-.36,z),.016,on)
+    for i in range(9): box((0,-.33,.72-i*.062),(.98,.03,.026),trim,.004)
+    tor((.4,-.335,.86),.05,.012,on,R); sph((.4,-.335,.86),.022,on)
+    # sticky note
+    note=mat('note',(.95,.72,.12),.7); nr=(math.pi/2,.07,0); box((-.17,-.375,1.02),(.5,.012,.46),note,.002,(0,.07,0)); text(-.165,-.384,1.07,.155,'TEST',ink,nr); text(-.18,-.384,.9,.078,'2 days only',ink,nr)
+    # calendar still on March
+    box((-1.0,2.22,2.3),(.86,.03,.98),pap,.006); box((-1.0,2.2,2.69),(.86,.03,.24),red,.004); text(-1.0,2.18,2.64,.15,'MARCH',pap)
+    for i in range(31): box((-1.33+(i%7)*.11,2.2,2.47-(i//7)*.13),(.06,.01,.06),ink if i!=29 else red,0)
+    # dust
+    dm=mat('dust',(.42,.4,.37),1); nt=dm.node_tree; p=next(n for n in nt.nodes if n.type=='BSDF_PRINCIPLED'); no=nt.nodes.new('ShaderNodeTexNoise'); no.inputs['Scale'].default_value=9; no.inputs['Detail'].default_value=8; cr=nt.nodes.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].position=.36; cr.color_ramp.elements[0].color=(.1,.1,.1,1); cr.color_ramp.elements[1].position=.62; cr.color_ramp.elements[1].color=(.95,.95,.95,1); nt.links.new(no.outputs[0],cr.inputs[0]); nt.links.new(cr.outputs[0],p.inputs['Alpha'])
+    box((0,.45,1.953),(1.16,1.44,.008),dm,0)
+    for i in range(420):
+        x,y=random.uniform(-1.9,1.9),random.uniform(-1.7,1.6)
+        if abs(x)<.62 and y>-.3: continue
+        sph_r=random.uniform(.004,.011); bpy.ops.mesh.primitive_ico_sphere_add(radius=sph_r,location=(x,y,.004),subdivisions=1); bpy.context.object.data.materials.append(dm)
+    # cobwebs: spokes from a corner, joined by sagging threads
+    web=mat('web',(.85,.88,.95),.6,em=(.7,.8,1),es=.22)
+    def cob(c,ends,n,sag=.12,r=.0028,ext=1.35):
+        c=Vector(c); E=[Vector(e) for e in ends]
+        for e in E: x=c+(e-c)*ext; curve([tuple(c),tuple((c+x)/2-Vector((0,0,.015))),tuple(x)],r,web)
+        for k in range(1,n+1):
+            f=(k/(n+.4))**1.1
+            for u,v in zip(E,E[1:]):
+                A=c+(u-c)*f; B=c+(v-c)*f; M=(A+B)/2; M+=(c-M)*sag; curve([tuple(A),tuple(M),tuple(B)],r*.75,web)
+    cob((.6,-.28,1.93),[(.62,-.32,.95),(.98,-.3,.75),(1.3,-.25,1.0),(1.62,-.1,1.35),(1.75,.1,1.8),(1.7,.3,2.3),(1.35,.5,2.65),(.9,.4,2.75)],8)
+    cob((-.6,-.28,1.93),[(-.62,-.32,1.2),(-.95,-.25,1.15),(-1.2,-.1,1.45),(-1.25,.1,1.85)],6)
+    cob((-.58,-.345,1.9),[(-.55,-.372,1.35),(-.3,-.372,1.42),(-.12,-.372,1.62),(-.02,-.36,1.9)],5,r=.0022,ext=1)
+    # boxes and a cable
+    card=mat('card',(.42,.25,.13),.85); tape=mat('tape',(.7,.55,.36),.5); box((1.35,1.35,.42),(1.0,.8,.84),card,.015,(0,0,-.2)); box((1.35,1.35,.43),(.2,.815,.845),tape,.004,(0,0,-.2)); box((1.28,1.4,1.1),(.72,.6,.5),card,.015,(0,0,.12)); box((-1.45,1.1,.3),(.8,.8,.6),card,.015,(0,0,.2)); box((-1.45,1.1,.31),(.16,.815,.605),tape,.004,(0,0,.2))
+    curve([(-.4,1.2,.3),(-.9,.8,.02),(-1.15,.1,.02),(-.8,-.45,.02),(-1.3,-.8,.02),(-2.4,-.6,.02)],.028,dark)
+    # window light on the wall, warm lamp from the right
+    area((-3.0,-2.2,3.6),(0,.2,1),1.1,150,(.62,.75,1)); area((2.6,-1.4,2.6),(.2,.3,1.1),.7,95,(1,.6,.3)); area((1.9,1.0,3.6),(.4,.6,1.6),.6,75,(.8,.9,1)); area((-.6,-.2,3.9),(-.8,2.3,2.7),.6,28,(1,.75,.5))
+    cam((.25,-5.6,1.95),(.05,.2,1.42),44,(0,-.3,1.2),1.4)
 else:
     ok=which=='rack1'; world((.008,.011,.024),1); g=(.1,.9,.72) if ok else (1,.13,.07)
     body=mat('b',(.025,.03,.045),.35,.5); face=mat('f',(.045,.055,.08),.45,.6); fl=mat('fl',(.03,.035,.05),.1,coat=1); st=mat('st',(0,0,0),1,em=g,es=2.6); wh=mat('wl',(0,0,0),1,em=(.75,.88,1),es=2.2)

@@ -16,5 +16,11 @@
   "status": "approved",
   "url": "https://raw.githubusercontent.com/Mudasser2415/dev-clean-arch-content/reels/new-year-sale.mp4",
   "caption": "This New Year sale ended 5½ hours too early. ⏰\n\nMidnight in India was saved as 6:30 PM in UTC. Then someone dropped the word \"UTC\".\n\n3 rules for time in code:\n1️⃣ Save the time zone with the time\n2️⃣ Compare in UTC\n3️⃣ Show local time last\n\nHas a time zone ever broken your code? 👇\n\nHappy New Year! Follow @dev.clean.arch for more.\n\n#python #timezone #coding #softwaredeveloper #programming"
+ },
+ {
+  "id": "forgotten-server",
+  "status": "approved",
+  "url": "https://raw.githubusercontent.com/Mudasser2415/dev-clean-arch-content/reels/forgotten-server.mp4",
+  "caption": "This forgotten test server cost ₹63,000. Nobody was using it. 💸\n\nIt was started in March for a two-day test. Then everyone forgot it.\n\n3 habits that stop this:\n1️⃣ Tag every server with an owner and an end date\n2️⃣ Set a budget alert\n3️⃣ Stop expired servers automatically, every night\n\nA stopped server still pays for its disk, so delete it when you are sure.\n\nWhat is the oldest forgotten server you have found? 👇\n\nFollow @dev.clean.arch for more.\n\n#aws #cloudcomputing #devops #python #softwaredeveloper"
  }
 ]
