@@ -1,5 +1,5 @@
 [
-{"date": "2026-12-31", "id": "new-year-sale", "title": "The sale that ended too early", "track": "Python", "concept": "Time zones: aware vs naive datetimes", "status": "made"},
+{"date": "2026-12-31", "id": "new-year-sale", "title": "The sale that ended too early", "track": "Python", "concept": "Time zones: aware vs naive datetimes", "status": "queued"},
 {"date": "2027-01-01", "id": "forgotten-server", "title": "The server everyone forgot", "track": "AWS", "concept": "A test server nobody used since March keeps billing. Fix: owner and end-date tags, a budget alert, automatic stop. Code: boto3 script that stops EC2 instances past their end-date tag", "status": "todo"},
 {"date": "2027-01-02", "id": "sale-day-api", "title": "The sale-day API that froze", "track": "C#", "concept": "Blocking on .Result vs await: thread pool starvation under load", "status": "todo"},
 {"date": "2027-01-03", "id": "missing-where", "title": "The missing WHERE", "track": "The Day Production Went Down", "concept": "UPDATE run with only the first two lines selected zeroes every balance. Fix: transaction, check @@ROWCOUNT, then commit; point-in-time restore", "status": "todo"},
