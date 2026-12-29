@@ -1,0 +1,20 @@
+{
+ "lines": [
+  {"id": "a1", "cap": "This forgotten test server cost ₹63,000. Nobody was using it.", "say": "This forgotten test server cost sixty three thousand rupees. Nobody was using it.", "gap": 0.45},
+  {"id": "b1", "cap": "In March, Riya starts a cloud server for a two-day test. It costs ₹7,000 a month.", "say": "In March, Riya starts a cloud server for a two day test. It costs seven thousand rupees a month.", "gap": 0.3},
+  {"id": "b2", "cap": "The test ends. The server does not. Nine months later, it has cost ₹63,000.", "say": "The test ends. The server does not. Nine months later, it has cost sixty three thousand rupees.", "gap": 0.4},
+  {"id": "c1", "cap": "Why? A running server costs money every hour, even with zero visitors.", "gap": 0.3},
+  {"id": "c2", "cap": "And this one had no owner and no end date. Everyone thought someone else needed it.", "gap": 0.4},
+  {"id": "d1", "cap": "The solution is three simple habits.", "gap": 0.3},
+  {"id": "d2", "cap": "One: tag every server with an owner and an end date.", "gap": 0.25},
+  {"id": "d3", "cap": "Two: set a budget alert, so a strange bill reaches you early.", "gap": 0.25},
+  {"id": "d4", "cap": "Three: stop expired servers automatically, every night.", "gap": 0.4},
+  {"id": "e1", "cap": "In code, add the two tags. Then a nightly script checks every running server.", "gap": 0.25},
+  {"id": "e2", "cap": "If the end date has passed, it stops the server.", "gap": 0.4},
+  {"id": "f1", "cap": "Now run the same test again. After two days, the server stops by itself.", "gap": 0.3},
+  {"id": "f2", "cap": "You pay under ₹500. Then only its disk costs a little, until you delete it.", "say": "You pay under five hundred rupees. Then only its disk costs a little, until you delete it.", "gap": 0.3},
+  {"id": "g1", "cap": "Give every test server an end date. And follow for more."}
+ ],
+ "cues": [["pop", "a1", 1.6], ["pop", "b1", 0.6], ["pop", "b1", 3.3], ["error", "b2", 1.2], ["tick", "b2", 2.6], ["tick", "b2", 2.8], ["tick", "b2", 3.0], ["tick", "b2", 3.2], ["tick", "b2", 3.4], ["tick", "b2", 3.6], ["tick", "b2", 3.8], ["tick", "b2", 4.0], ["tick", "b2", 4.2], ["pop", "c1", 0.8], ["pop", "c1", 2.6], ["error", "c2", 0.7], ["error", "c2", 1.6], ["step1", "d2", 0], ["step2", "d3", 0], ["step3", "d4", 0], ["pop", "e1", 0.8], ["pop", "e1", 2.4], ["pop", "e2", 0.8], ["pop", "f1", 0.3], ["tick", "f1", 1.9], ["pop", "f1", 2.8], ["success", "f2", 0.2]],
+ "caption": "This forgotten test server cost ₹63,000. Nobody was using it. 💸\n\nIt was started in March for a two-day test. Then everyone forgot it.\n\n3 habits that stop this:\n1️⃣ Tag every server with an owner and an end date\n2️⃣ Set a budget alert\n3️⃣ Stop expired servers automatically, every night\n\nA stopped server still pays for its disk, so delete it when you are sure.\n\nWhat is the oldest forgotten server you have found? 👇\n\nFollow @dev.clean.arch for more.\n\n#aws #cloudcomputing #devops #python #softwaredeveloper"
+}
