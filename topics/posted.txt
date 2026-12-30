@@ -1,3 +1,4 @@
 2026-12-28 11:15 | js-react | var vs let vs const
 2026-12-29 05:05 | dotnet | DI lifetimes in .NET
 2026-12-30 02:30 | python | Variables and dynamic typing in Python
+2026-12-31 02:01 | aws | What is cloud computing? IaaS vs PaaS vs SaaS
