@@ -1,0 +1,20 @@
+{
+ "lines": [
+  {"id": "a1", "cap": "This shopping API froze on sale day. But its CPU was almost idle.", "say": "This shopping API froze on sale day. But its C P U was almost idle.", "gap": 0.45},
+  {"id": "b1", "cap": "On a normal day, Kabir's store gets 5 orders a second. Checkout takes one second.", "say": "On a normal day, Kabeer's store gets five orders a second. Checkout takes one second.", "gap": 0.3},
+  {"id": "b2", "cap": "The sale starts. Now it is 100 orders a second, and every checkout times out.", "say": "The sale starts. Now it is one hundred orders a second, and every checkout times out.", "gap": 0.5},
+  {"id": "c1", "cap": "Why? Threads are the workers of your API. Each one called the payment service, then stood still, waiting.", "say": "Why? Threads are the workers of your API. Each one called the payment service, then stood still, waiting.", "gap": 0.3},
+  {"id": "c2", "cap": "Soon every worker was waiting. New orders had nobody to serve them.", "gap": 0.5},
+  {"id": "d1", "cap": "The solution is to stop blocking.", "gap": 0.3},
+  {"id": "d2", "cap": "One: remove .Result and .Wait() from your request code.", "say": "One: remove dot result and dot wait, from your request code.", "gap": 0.25},
+  {"id": "d3", "cap": "Two: use await, all the way from the controller to the database.", "say": "Two: use await, all the way from the controller to the database.", "gap": 0.25},
+  {"id": "d4", "cap": "Three: load test before the sale, not during it.", "gap": 0.5},
+  {"id": "e1", "cap": "In code, make the method async, and replace .Result with await.", "say": "In code, make the method async, and replace dot result, with await.", "gap": 0.25},
+  {"id": "e2", "cap": "While the payment runs, the thread is free to serve other customers.", "gap": 0.5},
+  {"id": "f1", "cap": "Now the same sale, on the same server. 100 orders a second.", "say": "Now the same sale, on the same server. One hundred orders a second.", "gap": 0.3},
+  {"id": "f2", "cap": "Every checkout is back to about one second.", "gap": 0.5},
+  {"id": "g1", "cap": "Don't make your threads stand and wait. And follow for more."}
+ ],
+ "cues": [["error", "a1", 1.9], ["pop", "b1", 1.6], ["pop", "b1", 3.1], ["pop", "b2", 1.2], ["error", "b2", 3.4], ["tick", "c1", 3.6], ["tick", "c1", 3.9], ["tick", "c1", 4.2], ["tick", "c1", 4.5], ["error", "c2", 0.4], ["pop", "c2", 1.9], ["step1", "d2", 0], ["step2", "d3", 0], ["step3", "d4", 0], ["pop", "e1", 0.8], ["pop", "e1", 2.4], ["pop", "e2", 0.8], ["pop", "f1", 0.5], ["pop", "f1", 2.7], ["success", "f2", 0.3], ["pop", "f2", 1.1]],
+ "caption": "This shopping API froze on sale day. Its CPU was almost idle. 🧊\n\nEvery thread was stuck on one word: .Result\n\n3 steps to fix it in C#:\n1️⃣ Remove .Result and .Wait() from request code\n2️⃣ Use await all the way, from controller to database\n3️⃣ Load test before the sale, not during it\n\nHave you ever found .Result in production code? 👇\n\nFollow @dev.clean.arch for more.\n\n#csharp #dotnet #aspnetcore #softwaredeveloper #programming"
+}
