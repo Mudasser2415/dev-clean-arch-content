@@ -1,0 +1,54 @@
+{
+  "handle": "@dev.clean.arch",
+  "series": "AWS Cloud Daily",
+  "topic": "IaaS vs PaaS vs SaaS",
+  "cover": {
+    "kicker": "AWS CLOUD",
+    "title": "IaaS vs PaaS vs SaaS",
+    "highlight": "explained in 4 slides",
+    "subtitle": "Definition · Real-world example · Bad vs good code · Interview question"
+  },
+  "definition": {
+    "text": "Cloud computing delivers on-demand computing services over the internet with pay-as-you-go pricing. Cloud providers categorize services into three core abstraction layers based on how much management responsibility is shared between you and the vendor.",
+    "points": [
+      "`IaaS`: Vendor provides hardware; you manage OS and apps",
+      "`PaaS`: Vendor manages OS and runtime; you deploy code",
+      "`SaaS`: Vendor manages everything; you consume the software",
+      "Shared responsibility shifts maintenance overhead to AWS"
+    ],
+    "title": "What are IaaS, PaaS, and SaaS?"
+  },
+  "example": {
+    "analogy_title": "Pizza as a service",
+    "analogy": "IaaS is buying frozen pizza: you bake it at home. PaaS is pizza delivery: someone bakes it, you eat it at home. SaaS is dining at a pizzeria: you just show up and eat.",
+    "caption": "In production: CloudFormation showing IaaS vs PaaS provisioning",
+    "code": "# IaaS: EC2 requires managing OS and patching\nMyVm:\n  Type: AWS::EC2::Instance\n  Properties:\n    ImageId: ami-12345678\n# PaaS: App Runner runs your code directly\nWebApp:\n  Type: AWS::AppRunner::Service",
+    "file": "template.yaml"
+  },
+  "bad_good": {
+    "bad": "# Problem: IaaS requires manual OS and patch work\nApiServer:\n  Type: AWS::EC2::Instance\n  Properties:\n    ImageId: ami-0c55b159cbfafe1f0\n    InstanceType: t3.micro",
+    "good": "# Fix: PaaS manages OS, runtime, and auto-scaling\nApiService:\n  Type: AWS::AppRunner::Service\n  Properties:\n    SourceConfiguration:\n      AutoDeploymentsEnabled: true",
+    "why": "Using IaaS for standard apps adds maintenance burden like OS patches. PaaS handles underlying runtime infrastructure so your team focuses strictly on writing application code."
+  },
+  "interview": {
+    "question": "How do you decide between IaaS, PaaS, and SaaS?",
+    "answer": [
+      "Choose SaaS when standard third-party software meets business needs without requiring custom development, such as Microsoft 365 or Salesforce.",
+      "Choose PaaS when building custom applications where you want developers focused on code rather than OS management, patching, or network provisioning.",
+      "Choose IaaS when you require complete control over operating systems, custom networking topologies, legacy software runtimes, or kernel-level configurations."
+    ],
+    "fix": "Start with PaaS or SaaS; adopt IaaS only when low-level OS customization or legacy software demands it.",
+    "followup": "Follow-up: How does the AWS Shared Responsibility Model differ between EC2 (IaaS) and AWS Lambda (Serverless/PaaS)?"
+  },
+  "caption": "Understanding the difference between IaaS, PaaS, and SaaS is foundational for cloud architecture and AWS certifications. Every service model represents a different trade-off between control and operational maintenance overhead.\n\nWith IaaS (like `Amazon EC2`), you manage the OS, patches, and runtime. With PaaS (like `AWS App Runner` or `AWS Elastic Beanstalk`), AWS handles the underlying platform while you deploy code. With SaaS, the entire software product is managed for you.\n\nSave this for your next cloud interview and follow @dev.clean.arch for a new topic every day.\n\nTurn on post notifications so you don't miss tomorrow's topic.\n\n#aws #cloudcomputing #awscloud #devops #serverless #cloudengineer #cloudarchitecture #backend",
+  "cta": {
+    "title": "Save this for your next cloud interview",
+    "lines": [
+      "Follow for daily .NET, React, Python, SQL and AI topics",
+      "Turn on notifications for tomorrow's topic"
+    ]
+  },
+  "code_lang": "yaml",
+  "track": "aws",
+  "source_line": "What is cloud computing? IaaS vs PaaS vs SaaS"
+}

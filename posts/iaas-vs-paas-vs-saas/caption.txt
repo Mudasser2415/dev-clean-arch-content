@@ -1,0 +1,9 @@
+Understanding the difference between IaaS, PaaS, and SaaS is foundational for cloud architecture and AWS certifications. Every service model represents a different trade-off between control and operational maintenance overhead.
+
+With IaaS (like `Amazon EC2`), you manage the OS, patches, and runtime. With PaaS (like `AWS App Runner` or `AWS Elastic Beanstalk`), AWS handles the underlying platform while you deploy code. With SaaS, the entire software product is managed for you.
+
+Save this for your next cloud interview and follow @dev.clean.arch for a new topic every day.
+
+Turn on post notifications so you don't miss tomorrow's topic.
+
+#aws #cloudcomputing #awscloud #devops #serverless #cloudengineer #cloudarchitecture #backend
