@@ -8,7 +8,7 @@
  },
  {
   "id": "rag-chatbot-refund",
-  "status": "approved",
+  "status": "posting",
   "caption": "An AI chatbot promised a refund that didn't exist. 🤖\n\nThe problem: it never saw the store's real policy, so it guessed.\nThe fix: RAG. Search your documents first, then let the AI answer from them.\n\nHave you seen a chatbot make something up? Tell me below 👇\n\nFollow @dev.clean.arch for more.\n\n#generativeai #rag #python #aiagents #softwaredeveloper"
  },
  {
