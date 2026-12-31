@@ -1,0 +1,54 @@
+{
+  "handle": "@dev.clean.arch",
+  "series": "DevOps Daily",
+  "topic": "What is DevOps?",
+  "cover": {
+    "kicker": "DEVOPS ESSENTIALS",
+    "title": "What is DevOps?",
+    "highlight": "explained in 4 slides",
+    "subtitle": "Definition · Real-world example · Bad vs good code · Interview question"
+  },
+  "definition": {
+    "text": "DevOps integrates software development and operations into one shared discipline. It replaces organizational silos with automated pipelines and continuous feedback loops, enabling engineering teams to deliver high-quality software faster and more reliably.",
+    "points": [
+      "Shared ownership across developers and operations",
+      "Automated build, test, and deployment workflows",
+      "Continuous delivery to reduce deployment risk",
+      "Continuous monitoring for rapid feedback loops"
+    ],
+    "title": "What is DevOps?"
+  },
+  "example": {
+    "analogy_title": "The pit stop",
+    "analogy": "Traditional IT throws releases over the wall. DevOps operates like a Formula 1 pit crew: developers and operations coordinate with automated precision to ship safely in seconds rather than days.",
+    "caption": "In production: automated CI/CD pipeline on push",
+    "code": "name: CI/CD\non: [push]\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: npm test && ./deploy.sh",
+    "file": ".github/workflows/ci-cd.yml"
+  },
+  "bad_good": {
+    "bad": "# Manual deploy directly without automated tests\n- name: Deploy to prod\n  run: ./deploy-to-prod.sh",
+    "good": "# Deploy only after automated tests pass in CI\n- name: Test and deploy\n  run: npm test && ./deploy-to-prod.sh",
+    "why": "Deploying code without automated validation turns production into a test environment. Catching failures early in CI prevents customer-facing downtime."
+  },
+  "interview": {
+    "question": "How do you define DevOps and measure its success?",
+    "answer": [
+      "DevOps integrates culture, automation, and tooling to deliver software continuously with shared operational ownership.",
+      "Success is measured using DORA metrics: deployment frequency, lead time for changes, change failure rate, and restore time.",
+      "High-performing teams release small batches frequently, fail safely, and recover quickly using automated telemetry."
+    ],
+    "fix": "Track the four DORA metrics to identify bottlenecks across the software delivery lifecycle.",
+    "followup": "Follow-up: What is the most effective first step when introducing DevOps to a siloed team?"
+  },
+  "caption": "What is DevOps, really? It is not just a job title or a set of tools like Docker and Kubernetes. It is a fundamental shift in how teams build, test, and operate software.\n\nBy breaking down silos between developers and operators, DevOps enables automated CI/CD pipelines, rapid feedback loops, and measurable business value using DORA metrics.\n\nSave this for your next DevOps interview and follow @dev.clean.arch for a new topic every day.\n\nTurn on post notifications so you don't miss tomorrow's topic.\n\n#devops #cicd #githubactions #softwareengineering #sre #automation #kubernetes #docker",
+  "cta": {
+    "title": "Save this for your next DevOps interview",
+    "lines": [
+      "Follow for daily .NET, React, Python, SQL and AI topics",
+      "Turn on notifications for tomorrow's topic"
+    ]
+  },
+  "code_lang": "yaml",
+  "track": "devops",
+  "source_line": "What is DevOps?"
+}

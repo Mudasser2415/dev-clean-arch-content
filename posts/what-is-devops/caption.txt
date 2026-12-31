@@ -1,0 +1,9 @@
+What is DevOps, really? It is not just a job title or a set of tools like Docker and Kubernetes. It is a fundamental shift in how teams build, test, and operate software.
+
+By breaking down silos between developers and operators, DevOps enables automated CI/CD pipelines, rapid feedback loops, and measurable business value using DORA metrics.
+
+Save this for your next DevOps interview and follow @dev.clean.arch for a new topic every day.
+
+Turn on post notifications so you don't miss tomorrow's topic.
+
+#devops #cicd #githubactions #softwareengineering #sre #automation #kubernetes #docker
