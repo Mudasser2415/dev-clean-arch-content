@@ -11,11 +11,15 @@ g('pull','--ff-only','origin','main'); Q=ROOT/'videos'/'queue.json'; q=json.load
 if any(x['id']==sid for x in q): sys.exit(f'{sid} is already in the queue')
 url=lambda i:f'https://raw.githubusercontent.com/{REPO}/reels/{i}.mp4'
 keep=[x['id'] for x in q if x['status']!='posted' and x.get('url')==url(x['id'])]
+want=[x['id'] for x in q if x['status']=='posted' and x.get('youtube')!='uploaded' and x.get('url')==url(x['id'])]  # still needed for YouTube
 with tempfile.TemporaryDirectory() as t:
     t=Path(t)
     has=subprocess.run(['git','fetch','origin','+reels:refs/remotes/origin/reels'],cwd=ROOT,capture_output=True).returncode==0
     if keep and not has: sys.exit('The queue needs videos from the reels branch, but it could not be read. Nothing changed.')
     for i in keep: (t/f'{i}.mp4').write_bytes(subprocess.run(['git','show',f'origin/reels:{i}.mp4'],cwd=ROOT,check=True,capture_output=True).stdout)
+    for i in want:
+        v=subprocess.run(['git','show',f'origin/reels:{i}.mp4'],cwd=ROOT,capture_output=True)
+        if v.returncode==0: (t/f'{i}.mp4').write_bytes(v.stdout)
     shutil.copy(mp4,t/mp4.name); idx=dict(os.environ,GIT_INDEX_FILE=str(t/'.idx'),GIT_WORK_TREE=str(t),GIT_DIR=g('rev-parse','--absolute-git-dir'))
     r=lambda *a:subprocess.run(['git',*a],cwd=t,env=idx,check=True,capture_output=True,text=True).stdout.strip()
     r('add','-f',*[f.name for f in t.glob('*.mp4')]); c=r('commit-tree',r('write-tree'),'-m','Reels waiting to be posted'); g('push','--force','origin',f'{c}:refs/heads/reels')

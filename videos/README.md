@@ -19,3 +19,11 @@
 
 If nothing is approved, the run fails, posts nothing, and GitHub notifies you according to your notification settings.
 Story episodes are made separately: put the finished file in `out/` and add a caption in `queue.json`.
+
+## YouTube
+`youtube.py` uploads each Reel to YouTube as a Short after Instagram has it, plus one older Reel per run until all are up.
+1. Add the secrets `YT_CLIENT_ID`, `YT_CLIENT_SECRET` and `YT_REFRESH_TOKEN`.
+2. Run "Upload Shorts to YouTube" by hand: first with dry run on, then with dry run off and privacy `private`.
+3. When happy, set the variable `YOUTUBE_POSTING` to `on`. Set it to `off` to pause.
+
+Optional: add `"youtube_title"` to a video in `queue.json` to use your own title.

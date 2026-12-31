@@ -1,7 +1,7 @@
 name: Post daily video
 on:
   schedule:
-    - cron: '53 6 * * *'   # 12:23 pm IST; GitHub can start a few minutes late
+    - cron: '0 14 * * *'   # 7:30 pm IST; GitHub can start a few minutes late
   workflow_dispatch:
     inputs:
       dry_run: {description: 'Only show what would be posted', type: boolean, default: true}

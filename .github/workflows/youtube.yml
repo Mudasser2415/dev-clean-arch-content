@@ -1,0 +1,32 @@
+name: Upload Shorts to YouTube
+on:
+  workflow_run:                      # starts when the daily Instagram video has finished
+    workflows: ['Post daily video']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      dry_run: {description: 'Only show what would be uploaded', type: boolean, default: true}
+      id: {description: 'Upload only this video id (optional)', required: false, default: ''}
+      privacy: {description: 'Who can see it', type: choice, options: [private, unlisted, public], default: private}
+permissions: {contents: write}
+concurrency: {group: videos}
+jobs:
+  upload:
+    # Automatic uploads stay off until the repository variable YOUTUBE_POSTING is "on".
+    if: github.event_name == 'workflow_dispatch' || vars.YOUTUBE_POSTING == 'on'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - run: python3 videos/youtube.py ${{ inputs.dry_run && '--dry-run' || '' }}
+        env:
+          ONLY_ID: ${{ inputs.id }}
+          YT_PRIVACY: ${{ inputs.privacy || 'public' }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}

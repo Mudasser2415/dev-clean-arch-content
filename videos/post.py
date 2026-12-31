@@ -1,6 +1,6 @@
 """Publish the next approved video as an Instagram Reel.
 python post.py --dry-run   shows what would be posted and changes nothing."""
-import json, os, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
+import calendar, json, os, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 HERE = Path(__file__).parent.resolve(); QUEUE = HERE/'queue.json'
 DRY = '--dry-run' in sys.argv
@@ -23,6 +23,9 @@ def main():
     q = load()
     stuck = [x['id'] for x in q if x['status'] == 'posting']
     if stuck: sys.exit(f'{stuck} stopped halfway last time. Check Instagram, then set the status to "posted" or "approved" in queue.json.')
+    ist = lambda t: time.strftime('%Y-%m-%d', time.gmtime(t+19800))
+    today = [x['id'] for x in q if x.get('posted_at') and ist(calendar.timegm(time.strptime(x['posted_at'], '%Y-%m-%dT%H:%M:%SZ'))) == ist(time.time())]
+    if os.getenv('GITHUB_EVENT_NAME') == 'schedule' and today: print(f'{today} already went out today (IST), so nothing was posted.'); return
     ready = [x for x in q if x['status'] == 'approved' and (x.get('url') or (HERE/'out'/f"{x['id']}.mp4").exists())]
     if not ready: sys.exit('Nothing to post: no approved video with a finished file. Approve more in queue.json.')
     if ONLY:
