@@ -119,6 +119,59 @@ elif which=='oldserver':
     # window light on the wall, warm lamp from the right
     area((-3.0,-2.2,3.6),(0,.2,1),1.1,150,(.62,.75,1)); area((2.6,-1.4,2.6),(.2,.3,1.1),.7,95,(1,.6,.3)); area((1.9,1.0,3.6),(.4,.6,1.6),.6,75,(.8,.9,1)); area((-.6,-.2,3.9),(-.8,2.3,2.7),.6,28,(1,.75,.5))
     cam((.25,-5.6,1.95),(.05,.2,1.42),44,(0,-.3,1.2),1.4)
+elif which=='icecart':
+    a=src.index("    world((.012"); b=src.index("    # headphones"); exec(textwrap.dedent(src[a:b]))
+    a=src.index("    # window"); b=src.index("    area((-3.2"); exec(textwrap.dedent(src[a:b]).replace("(1,.55,.2)","(.5,.75,1)").replace("(1,.3,.35)","(.45,.6,1)"))
+    world((.02,.035,.07),1); S.cycles.max_bounces=8; S.cycles.transmission_bounces=6; S.cycles.transparent_max_bounces=6; S.cycles.caustics_reflective=S.cycles.caustics_refractive=False
+    from mathutils import noise
+    wire=mat('wire',(.85,.87,.9),.2,.9); red=mat('red',(.8,.05,.03),.3,coat=.6); cream=mat('cream',(.9,.86,.76),.6)
+    def text(x,y,z,s,t,m,rot):
+        c=bpy.data.curves.new('t','FONT'); c.body=t; c.size=s; c.align_x='CENTER'; c.align_y='CENTER'; c.extrude=.004; f='/usr/share/fonts/opentype/inter/Inter-Bold.otf'
+        if os.path.exists(f): c.font=bpy.data.fonts.load(f)
+        o=bpy.data.objects.new('t',c); S.collection.objects.link(o); o.location=(x,y,z); o.rotation_euler=rot; c.materials.append(m)
+    # ice: a rounded block with an uneven, frosted surface
+    def ice(name,frost,scale):
+        m=mat(name,(.8,.93,1),.03); nt=m.node_tree; p=next(n for n in nt.nodes if n.type=='BSDF_PRINCIPLED'); p.inputs['Transmission Weight'].default_value=1; p.inputs['IOR'].default_value=1.12
+        n=nt.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=scale; n.inputs['Detail'].default_value=6; r=nt.nodes.new('ShaderNodeValToRGB'); r.color_ramp.elements[0].position=.5; r.color_ramp.elements[0].color=(.02,.02,.02,1); r.color_ramp.elements[1].position=.75; r.color_ramp.elements[1].color=(frost,)*3+(1,)
+        nt.links.new(n.outputs[0],r.inputs[0]); nt.links.new(r.outputs[0],p.inputs['Roughness']); bu=nt.nodes.new('ShaderNodeBump'); bu.inputs['Strength'].default_value=.25; bu.inputs['Distance'].default_value=.03; nt.links.new(n.outputs[0],bu.inputs['Height']); nt.links.new(bu.outputs[0],p.inputs['Normal'])
+        # let light reach what is inside the ice
+        lp=nt.nodes.new('ShaderNodeLightPath'); tr=nt.nodes.new('ShaderNodeBsdfTransparent'); tr.inputs[0].default_value=(.86,.94,1,1); mx=nt.nodes.new('ShaderNodeMixShader'); ou=next(n for n in nt.nodes if n.type=='OUTPUT_MATERIAL'); nt.links.new(lp.outputs['Is Shadow Ray'],mx.inputs[0]); nt.links.new(p.outputs[0],mx.inputs[1]); nt.links.new(tr.outputs[0],mx.inputs[2]); nt.links.new(mx.outputs[0],ou.inputs[0]); return m
+    im=ice('ice',.45,3.2); bpy.ops.mesh.primitive_cube_add(size=1); o=bpy.context.object; H=Vector((.93,.65,1.02)); rr=.13
+    import bmesh; bm=bmesh.new(); bm.from_mesh(o.data); bmesh.ops.subdivide_edges(bm,edges=bm.edges[:],cuts=70,use_grid_fill=True)
+    for v in bm.verts:
+        q3=Vector([2*v.co[i]*H[i] for i in range(3)]); inn=Vector([max(-(H[i]-rr),min(H[i]-rr,q3[i])) for i in range(3)]); d3=q3-inn; v.co=inn+d3.normalized()*rr+Vector((0,.35,1.02))
+    bm.normal_update(); bm.to_mesh(o.data); bm.free()
+    for v in o.data.vertices: d=noise.noise(v.co*1.7)*.07+noise.noise(v.co*4.5)*.022; v.co+=v.normal*d
+    fin(o,im)
+    # cart, seen from the side: basket narrows towards the front (left)
+    def rod(a,b,r=.012,m=wire): curve([a,tuple((Vector(a)+Vector(b))/2),b],r,m)
+    Y0,Y1=.02,.68; T=[(-.62,1.22),(.5,1.36)]; Bm=[(-.5,.74),(.38,.7)]
+    L=lambda p,q,t:(p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t)
+    for y in(Y0,Y1):
+        for k in range(6): u=L(T[0],Bm[0],k/5); v=L(T[1],Bm[1],k/5); rod((u[0],y,u[1]),(v[0],y,v[1]),.02 if k in(0,5) else .009)
+        for k in range(12): u=L(T[0],T[1],k/11); v=L(Bm[0],Bm[1],k/11); rod((u[0],y,u[1]),(v[0],y,v[1]),.02 if k in(0,11) else .009)
+        curve([(.5,y,1.36),(.62,y,1.5),(.7,y,1.55)],.022,wire); curve([(.38,y,.7),(.5,y,.5),(.42,y,.36),(.1,y,.34),(-.5,y,.34)],.022,wire); rod((-.42,y,.74),(-.45,y,.34),.018)
+        for x in(-.45,.4): tor((x,y,.2),.075,.035,dark,R:=(math.pi/2,0,0)); cyl((x,y,.2),.05,.05,steel,.005,R); rod((x,y,.2),(x,y,.35),.016)
+    for k in range(6):
+        for A,B2 in((T[0],Bm[0]),(T[1],Bm[1])): u=L(A,B2,k/5); rod((u[0],Y0,u[1]),(u[0],Y1,u[1]),.009)
+    cyl((.7,.35,1.55),.035,.76,red,.01,(math.pi/2,0,0))
+    # shopping: gift boxes and a sale tag
+    def gift(x,y,z,w,h,c1,c2,rot):
+        m1=mat('g',c1,.4,coat=.3); m2=mat('r',c2,.35,coat=.4); r=(0,0,rot); box((x,y,z+h/2),(w,w,h),m1,.015,r); box((x,y,z+h/2),(w*.17,w*1.02,h*1.01),m2,.003,r); box((x,y,z+h/2),(w*1.02,w*.17,h*1.01),m2,.003,r)
+        for s in(-1,1): tor((x+s*w*.16,y,z+h+w*.12),w*.15,w*.045,m2,(math.pi/2,s*.5,rot))
+    gift(-.24,.35,.76,.42,.62,(.75,.16,.05),(.95,.85,.6),.2); gift(.2,.38,.76,.4,.78,(.05,.3,.42),(.95,.75,.3),-.15)
+    box((-.08,-.05,1.0),(.68,.03,.34),red,.03,(0,-.08,0)); text(-.08,-.072,1.0,.24,'SALE',cream,(math.pi/2,.08,0))
+    # icicles on the front edge, broken pieces and frost on the table
+    for i in range(11):
+        x=-.8+i*.16+random.uniform(-.03,.03); l=random.uniform(.12,.4); bpy.ops.mesh.primitive_cone_add(radius1=random.uniform(.028,.045),radius2=.002,depth=l,location=(x,-.33,1.86-l/2),rotation=(math.pi,0,0),vertices=24); fin(bpy.context.object,im)
+    for i in range(16):
+        x,y=random.uniform(-1.5,1.5),random.uniform(-1.5,-.5); s=random.uniform(.04,.15); box((x,y,s*.4),(s,s*random.uniform(.6,1),s*.8),im,s*.18,(random.random()*.5,random.random()*.5,random.random()*3))
+    fm=mat('frost',(.85,.93,1),.8); nt=fm.node_tree; p=next(n for n in nt.nodes if n.type=='BSDF_PRINCIPLED'); tc=nt.nodes.new('ShaderNodeTexCoord'); gr=nt.nodes.new('ShaderNodeTexGradient'); gr.gradient_type='SPHERICAL'; mp=nt.nodes.new('ShaderNodeMapping'); no=nt.nodes.new('ShaderNodeTexNoise'); no.inputs['Scale'].default_value=14; no.inputs['Detail'].default_value=9
+    mp.inputs['Scale'].default_value=(.58,.62,1); ma=nt.nodes.new('ShaderNodeMath'); ma.operation='MULTIPLY'; cr=nt.nodes.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].position=.12; cr.color_ramp.elements[1].position=.42; cr.color_ramp.elements[1].color=(.5,.5,.5,1)
+    nt.links.new(tc.outputs['Object'],mp.inputs[0]); nt.links.new(mp.outputs[0],gr.inputs[0]); nt.links.new(tc.outputs['Object'],no.inputs['Vector']); nt.links.new(gr.outputs[0],ma.inputs[0]); nt.links.new(no.outputs[0],ma.inputs[1]); nt.links.new(ma.outputs[0],cr.inputs[0]); nt.links.new(cr.outputs[0],p.inputs['Alpha'])
+    box((0,.0,.003),(4.4,3.8,.004),fm,0,)
+    area((-3.0,-2.4,3.4),(0,.2,1),1.3,170,(.6,.8,1)); area((2.6,-1.6,2.4),(0,.2,.9),.8,80,(1,.72,.45)); area((.4,2.6,2.8),(0,.3,1),1.5,150,(.35,.65,1))
+    cam((.3,-5.7,1.9),(0,.2,1.13),43,(0,-.1,1.05),1.0)
 else:
     ok=which=='rack1'; world((.008,.011,.024),1); g=(.1,.9,.72) if ok else (1,.13,.07)
     body=mat('b',(.025,.03,.045),.35,.5); face=mat('f',(.045,.055,.08),.45,.6); fl=mat('fl',(.03,.035,.05),.1,coat=1); st=mat('st',(0,0,0),1,em=g,es=2.6); wh=mat('wl',(0,0,0),1,em=(.75,.88,1),es=2.2)
