@@ -15,7 +15,7 @@
  },
  {
   "id": "new-year-sale",
-  "status": "approved",
+  "status": "posting",
   "url": "https://raw.githubusercontent.com/Mudasser2415/dev-clean-arch-content/reels/new-year-sale.mp4",
   "caption": "This New Year sale ended 5½ hours too early. ⏰\n\nMidnight in India was saved as 6:30 PM in UTC. Then someone dropped the word \"UTC\".\n\n3 rules for time in code:\n1️⃣ Save the time zone with the time\n2️⃣ Compare in UTC\n3️⃣ Show local time last\n\nHas a time zone ever broken your code? 👇\n\nHappy New Year! Follow @dev.clean.arch for more.\n\n#python #timezone #coding #softwaredeveloper #programming"
  },
