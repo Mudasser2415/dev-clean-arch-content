@@ -1,0 +1,20 @@
+{
+ "lines": [
+  {"id": "a1", "cap": "One small mistake, and 10,000 wallets dropped to zero.", "gap": 0.45, "say": "One small mistake, and ten thousand wallets dropped to zero."},
+  {"id": "b1", "cap": "Customer 42 closes his wallet account. Neha must set his balance to zero.", "say": "Customer forty two closes his wallet account. Nayha must set his balance to zero.", "gap": 0.3},
+  {"id": "b2", "cap": "She presses Execute. Every balance becomes zero.", "gap": 0.5},
+  {"id": "c1", "cap": "Why? Her query had three lines, but she had selected only the first two. SQL Server runs only the selected text.", "say": "Why? Her query had three lines, but she had selected only the first two. Sequel Server runs only the selected text.", "gap": 0.3},
+  {"id": "c2", "cap": "The WHERE line never ran. So the update changed every row.", "say": "The where line never ran. So the update changed every row.", "gap": 0.5},
+  {"id": "d1", "cap": "The solution is three safety habits.", "gap": 0.3},
+  {"id": "d2", "cap": "One: start a transaction before you change data.", "gap": 0.25},
+  {"id": "d3", "cap": "Two: check how many rows changed, and only then commit.", "gap": 0.25},
+  {"id": "d4", "cap": "Three: keep log backups, so you can restore to the minute before a mistake.", "gap": 0.5},
+  {"id": "e1", "cap": "In code, begin a transaction, run the update, and check the row count.", "gap": 0.25},
+  {"id": "e2", "cap": "One row? Commit. Anything else? Roll back.", "gap": 0.5},
+  {"id": "f1", "cap": "Now the WHERE goes missing again. 10,000 rows change, but she expected one.", "say": "Now the where goes missing again. Ten thousand rows change, but she expected one.", "gap": 0.3},
+  {"id": "f2", "cap": "So the script rolls back, and every balance is safe.", "gap": 0.5},
+  {"id": "g1", "cap": "Count the rows before you commit. And follow for more."}
+ ],
+ "cues": [["error", "a1", 2.2], ["pop", "b1", 0.9], ["tick", "b2", 0.7], ["error", "b2", 1.7], ["pop", "b2", 2.6], ["pop", "c1", 1.2], ["tick", "c1", 3.2], ["pop", "c2", 0.4], ["error", "c2", 1.7], ["step1", "d2", 0], ["step2", "d3", 0], ["step3", "d4", 0], ["pop", "e1", 0.8], ["pop", "e1", 1.9], ["pop", "e1", 3.0], ["pop", "e2", 0], ["error", "f1", 1.9], ["pop", "f1", 3.0], ["success", "f2", 0.8]],
+ "caption": "One small mistake set 10,000 wallet balances to zero. 💸\n\nThe query had three lines. Only the first two were selected, so the WHERE never ran.\n\n3 habits that save you:\n1️⃣ Start a transaction before you change data\n2️⃣ Check the row count, then commit or roll back\n3️⃣ Keep log backups, so you can restore a copy from the minute before\n\nDon't leave a transaction open while you think. It can block other users.\n\nHave you ever run an UPDATE without a WHERE? 👇\n\nFollow @dev.clean.arch for more.\n\n#sql #sqlserver #database #softwaredeveloper #programming"
+}
