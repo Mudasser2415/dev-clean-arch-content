@@ -1,0 +1,16 @@
+{
+ "lines": [
+  {"id":"a1","cap":"These two words sent a developer to the wrong line for three hours.","gap":0.4},
+  {"id":"b1","cap":"Priya runs a bus ticket app. A customer books a seat, and the booking crashes.","gap":0.3},
+  {"id":"b2","cap":"The error log blames line 42. But the bug is not there.","say":"The error log blames line forty two. But the bug is not there.","gap":0.4},
+  {"id":"c1","cap":"Here is the bad code. It catches the error, frees the seat, and then says: throw ex.","say":"Here is the bad code. It catches the error, frees the seat, and then says: throw E X.","gap":0.3},
+  {"id":"p1","cap":"Why is it bad? Every error carries a trail of the lines it came through.","gap":0.3},
+  {"id":"p2","cap":"throw ex starts that trail again from here. The line with the real bug is gone.","say":"Throw E X starts that trail again from here. The line with the real bug is gone.","gap":0.45},
+  {"id":"d1","cap":"Now the good code. Just write throw, without the ex.","say":"Now the good code. Just write throw, without the E X.","gap":0.3},
+  {"id":"d2","cap":"The trail stays complete, all the way back to the bug.","gap":0.4},
+  {"id":"f1","cap":"We ran both. Bad code blames line 42. Good code shows the real bug: line 18, in another file.","say":"We ran both. Bad code blames line forty two. Good code shows the real bug: line eighteen, in another file.","gap":0.45},
+  {"id":"g1","cap":"Want more code fixes like this? Follow for more.","yt":{"cap":"Want more code fixes like this? Subscribe for more."}}
+ ],
+ "cues":[["pop","a1",0.3],["error","a1",2.3],["pop","b1",1.9],["error","b1",3.9],["pop","b2",0.2],["error","b2",2.3],["tick","c1",1.7],["tick","c1",2.7],["error","c1",3.7],["tick","p1",1.5],["tick","p1",2.1],["tick","p1",2.7],["error","p2",0.6],["pop","d1",1.4],["success","d2",0.5],["pop","f1",1.0],["pop","f1",3.3],["success","f1",4.4],["pop","g1",0.4],["pop","g1",1.1]],
+ "caption":"Two words in this C# code sent a developer to the wrong line for three hours. 🔍\n\n❌ Bad: throw ex;\nThe stack trace starts again from this line, so the real bug disappears from the log.\n\n✅ Good: throw;\nThe stack trace stays complete, all the way back to the bug.\n\n💡 .NET already warns you about this. Look for CA2200 in your build.\n\nHave you ever found throw ex in production code? 👇\n\nFollow @dev.clean.arch for more.\n\n#csharp #dotnet #cleancode #debugging #codinginterview"
+}
