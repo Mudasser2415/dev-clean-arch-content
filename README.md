@@ -55,10 +55,10 @@ The workflow runs every day at **9:23 am IST**. Each run:
    | Mon | JavaScript & React |
    | Tue | C# & .NET |
    | Wed | Python & FastAPI |
-   | Thu | SQL Server / AWS Cloud (alternate weeks) |
-   | Fri | Gen AI & LLMs / DevOps (alternate weeks) |
+   | Thu | SQL Server / AWS Cloud / DevOps (rotating weekly) |
+   | Fri | Gen AI & LLMs |
    | Sat | TypeScript / Microservices (alternate weeks) |
-   | Sun | Agentic AI / C# & .NET (alternate weeks) |
+   | Sun | Agentic AI |
 
 2. **Picks the next topic** in that track: a hand-written JSON in `topics/queue/<track>/` first, otherwise the next line of `topics/<track>.txt`. Each list is ordered from basic to advanced.
 3. **Writes the carousel with AI** (free GitHub Models, `openai/gpt-4.1`) in that track's language: C#, JavaScript/JSX, TypeScript, Python, T-SQL and so on.

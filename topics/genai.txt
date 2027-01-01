@@ -3,17 +3,17 @@ What is Generative AI?
 How LLMs work: next-token prediction
 Tokens and tokenization
 The context window
-Temperature and top-p
 Prompt engineering basics
+Embeddings explained
+Vector databases
+RAG: retrieval-augmented generation
+Chunking strategies for RAG
+Temperature and top-p
 Zero-shot vs few-shot prompting
 System prompts
 Structured JSON output from LLMs
 Hallucinations and how to reduce them
-Embeddings explained
-Vector databases
 Semantic search vs keyword search
-RAG: retrieval-augmented generation
-Chunking strategies for RAG
 RAG vs fine-tuning
 Calling an LLM API from Python
 Calling an LLM from C# with Microsoft.Extensions.AI

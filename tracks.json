@@ -1,25 +1,20 @@
 {
-  "_help": "Weekly plan: one post every morning at 9:23 IST. A day can list two tracks; they alternate week by week. Each track's topics live in topics/<track>.txt, ordered basic to advanced.",
+  "_help": "Weekly plan: one post every morning at 9:23 IST. A day can list several tracks; they rotate week by week. Each track's topics live in topics/<track>.txt, ordered basic to advanced.",
   "schedule": {
     "mon": "js-react",
     "tue": "dotnet",
     "wed": "python",
     "thu": [
+      "devops",
       "sql",
       "aws"
     ],
-    "fri": [
-      "genai",
-      "devops"
-    ],
+    "fri": "genai",
     "sat": [
       "typescript",
       "microservices"
     ],
-    "sun": [
-      "agentic",
-      "dotnet"
-    ]
+    "sun": "agentic"
   },
   "tracks": {
     "dotnet": {

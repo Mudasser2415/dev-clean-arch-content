@@ -1,17 +1,24 @@
 # agentic topics, basic to advanced. One per line; # lines are ignored.
 What is an AI agent?
-Chatbot vs AI agent
 Function calling (tool use)
+Model Context Protocol (MCP)
+Building an MCP server
+LangChain basics
+LangChain vs LangGraph
+LangGraph basics
+Multi-agent systems
+Agent-to-agent protocol (A2A)
+LangGraph state and memory
+CrewAI basics
+Microsoft Agent Framework for .NET
+Agentic RAG
+Chatbot vs AI agent
 The agent loop: reason, act, observe
 The ReAct pattern
 Agent memory: short-term vs long-term
 Planning in AI agents
-Model Context Protocol (MCP)
-Building an MCP server
-Multi-agent systems
 The orchestrator-worker pattern
 Human-in-the-loop agents
 Agent guardrails and permissions
 Evaluating AI agents
-LangGraph basics
 Common agent failure modes
