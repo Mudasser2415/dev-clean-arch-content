@@ -19,7 +19,7 @@ How to make one Reel in the approved 3D style. Working example: `stories/new-yea
 - **e** the fix in code: before and after, at most 11 lines of about 38 characters
 - **f** the same situation again, now working
 - **g** one line that ends with "follow for more"; the @dev.clean.arch card appears by itself
-- **YouTube version:** `make.py ... video` also makes `<id>-yt.mp4`. "follow" becomes "subscribe" and the card says Dev Clean Arch. If the last line mentions Instagram or a comment keyword, give it `"yt": {"cap": ..., "say": ...}`, and hide Instagram-only visuals in `story.js` with `STORY.yt`. Check and send BOTH videos for approval
+- **YouTube version:** `make.py ... video` also makes `<id>-yt.mp4`. "follow" becomes "subscribe" and the card shows the channel, Dev Clean Arch (@dev_clean_arch_ai). If the last line mentions Instagram or a comment keyword, give it `"yt": {"cap": ..., "say": ...}`, and hide Instagram-only visuals in `story.js` with `STORY.yt`. Check and send BOTH videos for approval
 
 Plain, short, spoken English for Indian and global developers. Rupee amounts in Indian format. The last screen's `sub` text must say it is an example story. Never use real companies, people, logos or characters. Never claim measured results that were not measured.
 
