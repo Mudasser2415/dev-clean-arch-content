@@ -353,6 +353,9 @@ def scheduled_track() -> str:
     if os.environ.get("TRACK"):
         return os.environ["TRACK"]
     now = now_ist()
+    one_off = CONFIG.get("overrides", {}).get(now.strftime("%Y-%m-%d"))  # a single date's track
+    if one_off:
+        return one_off
     plan = CONFIG["schedule"][now.strftime("%a").lower()]
     if isinstance(plan, dict):  # optional morning/evening plan: {"am": ..., "pm": ...}
         plan = plan[os.environ.get("SLOT") or ("am" if now.hour < 14 else "pm")]

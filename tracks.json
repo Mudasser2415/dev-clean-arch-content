@@ -1,8 +1,14 @@
 {
   "_help": "Weekly plan: one post every morning at 9:23 IST. A day can list several tracks; they rotate week by week. Each track's topics live in topics/<track>.txt, ordered basic to advanced.",
   "schedule": {
-    "mon": "js-react",
-    "tue": "dotnet",
+    "mon": [
+      "typescript",
+      "js-react"
+    ],
+    "tue": [
+      "microservices",
+      "dotnet"
+    ],
     "wed": "python",
     "thu": [
       "devops",
@@ -10,11 +16,11 @@
       "aws"
     ],
     "fri": "genai",
-    "sat": [
-      "typescript",
-      "microservices"
-    ],
+    "sat": "aitools",
     "sun": "agentic"
+  },
+  "overrides": {
+    "2027-01-02": "microservices"
   },
   "tracks": {
     "dotnet": {
@@ -105,6 +111,20 @@
       ],
       "language_rules": "Code is Python 3.11+ or C#. Show agent concepts (tool calling, agent loop, MCP) with simple, framework-light code. Only use APIs you are certain exist.",
       "hashtags": "#agenticai #aiagents #llm #mcp #ai #aiengineering"
+    },
+    "aitools": {
+      "name": "AI Tools",
+      "interview": "developer",
+      "code_langs": [
+        "bash",
+        "markdown",
+        "json",
+        "python",
+        "csharp",
+        "text"
+      ],
+      "language_rules": "Code is a terminal command (bash), a config file (markdown or json), an API call (python or csharp), or a plain prompt (text) for Claude, Claude Code, ChatGPT or Codex. Only use commands, file names and settings you are certain exist. Compare tools by features only: never name a winner, and do not state prices, limits or model version numbers.",
+      "hashtags": "#claudeai #chatgpt #claudecode #codex #aitools #developertools #aicoding"
     },
     "aws": {
       "name": "AWS Cloud",

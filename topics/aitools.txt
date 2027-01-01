@@ -1,0 +1,13 @@
+# aitools topics, in posting order. One per line; # lines are ignored.
+Claude vs ChatGPT for developers
+What is Claude Code?
+What is Codex in ChatGPT?
+Claude Code vs Codex
+CLAUDE.md: give Claude your project rules
+Claude Code skills
+Subagents and hooks in Claude Code
+Connecting Claude Code to SQL Server with MCP
+Claude API vs OpenAI API: your first call
+Prompts for code review: bad vs good
+Debugging .NET code with AI
+What never to paste into an AI chat

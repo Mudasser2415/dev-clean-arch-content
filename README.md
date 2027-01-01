@@ -52,12 +52,12 @@ The workflow runs every day at **9:23 am IST**. Each run:
 
    | Day | Track |
    |---|---|
-   | Mon | JavaScript & React |
-   | Tue | C# & .NET |
+   | Mon | JavaScript & React / TypeScript (alternate weeks) |
+   | Tue | C# & .NET / Microservices (alternate weeks) |
    | Wed | Python & FastAPI |
    | Thu | SQL Server / AWS Cloud / DevOps (rotating weekly) |
    | Fri | Gen AI & LLMs |
-   | Sat | TypeScript / Microservices (alternate weeks) |
+   | Sat | AI Tools (Claude, ChatGPT) |
    | Sun | Agentic AI |
 
 2. **Picks the next topic** in that track: a hand-written JSON in `topics/queue/<track>/` first, otherwise the next line of `topics/<track>.txt`. Each list is ordered from basic to advanced.
@@ -67,7 +67,8 @@ The workflow runs every day at **9:23 am IST**. Each run:
 
 If a track runs out of topics, its days use the track with the most topics left, so posting never stops while topics remain. To see what's left, run `python generate.py status`.
 
-**Change the plan:** edit `schedule` in `tracks.json`. Track ids: dotnet, microservices, js-react, typescript, python, sql, genai, agentic, aws, devops.
+**Change the plan:** edit `schedule` in `tracks.json`. Track ids: dotnet, microservices, js-react, typescript, python, sql, genai, agentic, aitools, aws, devops.
+**Change one date only:** add it under `overrides` in `tracks.json`, e.g. `"2027-01-02": "microservices"`.
 **Change topics:** edit `topics/<track>.txt`. Add, delete or reorder lines.
 **Post a specific track now:** in the Actions tab, click Run workflow and type the track id.
 **Better writing:** add an `ANTHROPIC_API_KEY` repository secret (paid per use) to switch from GitHub Models to Claude.
