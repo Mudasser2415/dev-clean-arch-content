@@ -3,3 +3,4 @@
 2026-12-30 02:30 | python | Variables and dynamic typing in Python
 2026-12-31 02:01 | aws | What is cloud computing? IaaS vs PaaS vs SaaS
 2027-01-01 02:15 | devops | What is DevOps?
+2027-01-01 20:59 | genai | What is Generative AI?

@@ -1,1 +1,1 @@
-topics/done/devops/2027-01-01-0214-what-is-devops.json
+topics/done/genai/2027-01-01-2058-what-is-generative-ai.json
