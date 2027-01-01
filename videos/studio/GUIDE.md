@@ -35,7 +35,7 @@ Plain, short, spoken English for Indian and global developers. Rupee amounts in 
 `c.t` time, `c.st` seconds in the scene, `c.k('b2',1.5)` seconds since 1.5 s after line b2 started.
 Helpers in `engine.html`: `title, pop, div, box, phone, msg, dots, cards, codeWin, inr, es, bk, io, cl`.
 
-Canvas 1080x1920. Keep content between y 150 and 1420; captions sit at 1452 to 1660. Keep the right 100 px clear below y 1000.
+Canvas 1080x1920. Lay content out between y 150 and 1420 as before; the engine scales it to end near y 1210. Captions sit at y 1226 to 1430, x 80 to 920, because the Instagram and YouTube apps cover everything below y 1430 and the right edge (x 930+) below y 1170. Never move captions lower.
 
 ## Backgrounds in `bg/` (`_b` = blurred)
 desk (broken headphones, night city) · bill (printer with an endless receipt) · clock (New Year alarm clock and gifts; face centre 620,1076, radius 350) · shelf0/shelf1 (empty/full library) · rack0/rack1 (red/teal server room)
