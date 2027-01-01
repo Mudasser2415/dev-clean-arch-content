@@ -31,12 +31,14 @@
   "id": "forgotten-server",
   "status": "approved",
   "url": "https://raw.githubusercontent.com/Mudasser2415/dev-clean-arch-content/reels/forgotten-server.mp4",
+  "youtube_url": "https://raw.githubusercontent.com/Mudasser2415/dev-clean-arch-content/reels/forgotten-server-yt.mp4",
   "caption": "This forgotten test server cost ₹63,000. Nobody was using it. 💸\n\nIt was started in March for a two-day test. Then everyone forgot it.\n\n3 habits that stop this:\n1️⃣ Tag every server with an owner and an end date\n2️⃣ Set a budget alert\n3️⃣ Stop expired servers automatically, every night\n\nA stopped server still pays for its disk, so delete it when you are sure.\n\nWhat is the oldest forgotten server you have found? 👇\n\nFollow @dev.clean.arch for more.\n\n#aws #cloudcomputing #devops #python #softwaredeveloper"
  },
  {
   "id": "sale-day-api",
   "status": "approved",
   "url": "https://raw.githubusercontent.com/Mudasser2415/dev-clean-arch-content/reels/sale-day-api.mp4",
+  "youtube_url": "https://raw.githubusercontent.com/Mudasser2415/dev-clean-arch-content/reels/sale-day-api-yt.mp4",
   "caption": "This shopping API froze on sale day. Its CPU was almost idle. 🧊\n\nEvery thread was stuck on one word: .Result\n\n3 steps to fix it in C#:\n1️⃣ Remove .Result and .Wait() from request code\n2️⃣ Use await all the way, from controller to database\n3️⃣ Load test before the sale, not during it\n\nHave you ever found .Result in production code? 👇\n\nFollow @dev.clean.arch for more.\n\n#csharp #dotnet #aspnetcore #softwaredeveloper #programming"
  }
 ]
