@@ -25,6 +25,23 @@ Plain, short, spoken English for Indian and global developers. Rupee amounts in 
 
 **Accuracy comes first.** Run the before and after code (or the logic behind it) and confirm the story's numbers and cause are right. Look up anything that may have changed (AWS, AI libraries, Kubernetes) in official docs.
 
+## Bad vs good code style (e-book Reels)
+For calendar entries with `"style": "bad-vs-good"`. Entries without `style` keep the story shape above. Working example: `stories/out-of-connections`. About 45 seconds, 10 or so lines.
+- **a** hook: the damage first, with the bad line of code on screen
+- **b** real-world example with an invented person or app, then the failure
+- **c** the bad code: 2 to 4 lines, red "Bad code" badge, the bad line highlighted, a one-line note
+- **p** why it is bad, as a moving picture (not more code)
+- **d** the good code: green "Good code" badge, then why it is good
+- **f** proof: bad and good side by side. Only numbers from a test that was really run, labelled as such; if nothing was measured, show the behaviour instead
+- **g** the e-book ending
+
+**Ending on Instagram:** if the book for this track has `"live": true` in `tracks.json` AND Mudasser has confirmed that its ManyChat keyword works, show the book cover (`bg/book-csharp.png`) and "Comment CSHARP for free chapters". Otherwise show no keyword in the video, the voice-over or the caption, and end with "follow for more".
+As of 1 Jan 2027 ManyChat is NOT set up yet for CSHARP. Ask Mudasser before queueing any Reel that uses a keyword.
+
+**Ending on YouTube:** never a comment keyword. Give the last line a `yt` version that says "Subscribe for more", and use `STORY.yt` in `story.js` to replace the keyword box with a fact printed on the book cover. Always make and send both videos.
+
+**out-of-connections (11 Jan)** is made, but not approved for posting. Videos are not stored in this repo: run the `voice` and `video` steps to make both files again, and run `queue_reel.py` only after he approves.
+
 ## story.json
 - `lines`: `id`, `cap` (caption), optional `say` (how to speak it: "six thirty P M", "U T C", "A P I" if needed), `gap` seconds after it, `who: "bot"` for the second voice
 - `cues`: `[sound, lineId, secondsAfterLineStart]`; sounds: pop, error, tick, bell, success, step1, step2, step3

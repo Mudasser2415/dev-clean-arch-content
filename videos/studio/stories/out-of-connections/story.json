@@ -1,0 +1,16 @@
+{
+ "lines": [
+  {"id":"a1","cap":"This code passed every test. Then it broke payments at dinner time.","gap":0.4},
+  {"id":"b1","cap":"Meera runs a food delivery app. Every order calls a payment service.","say":"Meera runs a food delivery app. Every order calls a payment service.","gap":0.3},
+  {"id":"b2","cap":"At dinner rush, payments start to fail.","gap":0.4},
+  {"id":"c1","cap":"Here is the bad code. It creates a new HttpClient for every order.","say":"Here is the bad code. It creates a new H T T P client, for every order.","gap":0.3},
+  {"id":"p1","cap":"Why is it bad? Each order opens a new connection. Even after closing, its port stays busy for a while.","gap":0.3},
+  {"id":"p2","cap":"In the rush, they pile up, until the server has no ports left.","gap":0.45},
+  {"id":"d1","cap":"Now the good code. Ask IHttpClientFactory for the client.","say":"Now the good code. Ask the H T T P client factory for the client.","gap":0.3},
+  {"id":"d2","cap":"It keeps connections open and reuses them, order after order.","gap":0.4},
+  {"id":"f1","cap":"We tested both with 1,000 orders. Bad code left 1,000 used connections. Good code left zero.","say":"We tested both with one thousand orders. Bad code left one thousand used connections. Good code left zero.","gap":0.45},
+  {"id":"g1","cap":"Want more fixes like this? Comment CSHARP, and I'll send you free chapters of my C# book.","say":"Want more fixes like this? Comment C sharp, and I'll send you free chapters of my C sharp book.","yt":{"cap":"Want more bad code, fixed like this? Subscribe for more."}}
+ ],
+ "cues":[["pop","a1",0.3],["error","a1",2.3],["pop","b1",2.4],["error","b2",1.2],["pop","c1",1.6],["pop","p1",1.5],["tick","p2",0.3],["tick","p2",0.6],["tick","p2",0.9],["tick","p2",1.2],["error","p2",2.4],["pop","d1",1.0],["success","d2",0.5],["pop","f1",2.6],["pop","f1",5.0],["pop","g1",1.9]],
+ "caption":"This C# code passed every test. Then it broke payments at dinner time. 🍕\n\n❌ Bad: new HttpClient() for every order\nEach one opens a new connection, and its port stays busy for a while after closing.\n\n✅ Good: IHttpClientFactory\nIt reuses open connections, so a rush doesn't use up your ports.\n\nTested with 1,000 orders: the bad code left 1,000 used connections. The good code left 0.\n\n📘 Comment CSHARP and I'll DM you free chapters of the C# Complete Interview Playbook.\n\nFollow @dev.clean.arch for more.\n\n#csharp #dotnet #aspnetcore #cleancode #codinginterview"
+}
