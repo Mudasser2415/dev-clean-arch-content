@@ -1,0 +1,54 @@
+{
+  "handle": "@dev.clean.arch",
+  "series": "Gen AI & LLMs Daily",
+  "topic": "What is Generative AI?",
+  "cover": {
+    "kicker": "GEN AI CONCEPTS",
+    "title": "What is Generative AI?",
+    "highlight": "explained in 4 slides",
+    "subtitle": "Definition · Real-world example · Bad vs good code · Interview question"
+  },
+  "definition": {
+    "text": "Generative AI refers to algorithms that learn data distributions from massive datasets to produce novel content—like text, code, audio, or images—rather than merely analyzing, classifying, or categorizing existing inputs.",
+    "points": [
+      "Discriminative AI classifies; Generative AI creates new content.",
+      "Trained on vast corpora using probabilistic modeling.",
+      "Predicts next tokens, pixels, or continuous embeddings.",
+      "Underpins models like LLMs, diffusion, and GANs."
+    ],
+    "title": "What is Generative AI?"
+  },
+  "example": {
+    "analogy_title": "Curator versus painter",
+    "analogy": "A traditional ML model acts like a curator sorting paintings into genres. Generative AI is the painter who studied thousands of canvases and creates a completely original painting.",
+    "caption": "In production: Generating responses using the OpenAI client.",
+    "code": "from openai import OpenAI\n\nclient = OpenAI()\nresp = client.chat.completions.create(\n    model=\"gpt-4o-mini\",\n    messages=[{\"role\": \"user\", \"content\": \"Hi\"}],\n)\nprint(resp.choices[0].message.content)",
+    "file": "generate.py"
+  },
+  "bad_good": {
+    "bad": "# Using generative LLM for simple exact matching\nres = client.chat.completions.create(\n    model=\"gpt-4o-mini\",\n    messages=[{\"role\": \"user\", \"content\": text}],\n)\nfound = \"refund\" in res.choices[0].message.content",
+    "good": "# Direct deterministic check: fast and zero cost\nfound = \"refund\" in text.casefold()",
+    "why": "Using generative models for simple deterministic checks adds latency, cost, and hallucination risk. Save LLMs for generative or complex semantic synthesis tasks."
+  },
+  "interview": {
+    "question": "What is the core difference between discriminative and generative AI models?",
+    "answer": [
+      "Discriminative models estimate `P(Y|X)` to predict labels or classify inputs based on decision boundaries.",
+      "Generative models model `P(X)` or `P(X,Y)` to capture underlying structure and generate original samples.",
+      "Discriminative models evaluate existing data, whereas generative models create new content resembling the training data."
+    ],
+    "fix": "Select discriminative models for classification and filtering; reserve generative models for content creation and reasoning.",
+    "followup": "Follow-up: Can generative models be used for classification? Yes, via prompt-based classification or logit evaluation."
+  },
+  "caption": "What is Generative AI, and how does it fundamentally differ from traditional discriminative machine learning?\n\nGenerative AI models learn the underlying probability distribution of training data to generate novel content—from text and code to images and audio. Traditional ML focuses on classification and prediction, whereas GenAI specializes in synthesis and open-ended creation.\n\nSave this for your next AI engineer interview and follow @dev.clean.arch for a new topic every day.\n\nTurn on post notifications so you don't miss tomorrow's topic.\n\n#generativeai #llm #ai #machinelearning #aiengineering #softwareengineering #python #deeplearning",
+  "cta": {
+    "title": "Save this for your next AI engineer interview",
+    "lines": [
+      "Follow for daily .NET, React, Python, SQL and AI topics",
+      "Turn on notifications for tomorrow's topic"
+    ]
+  },
+  "code_lang": "python",
+  "track": "genai",
+  "source_line": "What is Generative AI?"
+}
