@@ -41,10 +41,11 @@ def details(item):
 
 def video(item):
     f = HERE/'out'/f"{item['id']}.mp4"
-    if f.exists(): return f.read_bytes()
-    if not item.get('url'): return None
+    url = item.get('youtube_url') or item.get('url')   # youtube_url: the version that says "subscribe"
+    if f.exists() and not item.get('youtube_url'): return f.read_bytes()
+    if not url: return None
     try:
-        with urllib.request.urlopen(item['url'], timeout=120) as r: return r.read()
+        with urllib.request.urlopen(url, timeout=120) as r: return r.read()
     except Exception as e: print(f"::warning::{item['id']}: the video file could not be downloaded ({e})")
 
 def login():

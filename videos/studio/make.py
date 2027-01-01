@@ -1,10 +1,16 @@
-"""Make one video.   python make.py stories/<name> voice|stills|video
+"""Make one Reel.   python make.py stories/<name> voice|stills|video
+"video" makes two files: <name>.mp4 for Instagram and <name>-yt.mp4 for YouTube, whose last line and end card ask people to subscribe.
+Add --yt to voice or stills to see only the YouTube version.
 A story folder holds story.json (lines, cues, caption) and story.js (visuals). See GUIDE.md."""
 import json, os, subprocess, sys
 from pathlib import Path
 import numpy as np, soundfile as sf
+YT='--yt' in sys.argv; sys.argv=[a for a in sys.argv if a!='--yt']
 HERE=Path(__file__).parent.resolve(); S=(HERE/sys.argv[1]).resolve() if not Path(sys.argv[1]).is_absolute() else Path(sys.argv[1]); step=sys.argv[2]
-W=S/'.work'; W.mkdir(exist_ok=True); J=json.loads((S/'story.json').read_text('utf-8')); FPS=30
+W=S/('.work-yt' if YT else '.work'); W.mkdir(exist_ok=True); J=json.loads((S/'story.json').read_text('utf-8')); FPS=30
+if YT:  # the last line: its own "yt" wording if given, otherwise "follow" becomes "subscribe"
+    z=J['lines'][-1]; y=z.get('yt') or {k:z[k].replace('follow','subscribe') for k in('cap','say') if k in z}; z.pop('say',None); z.update(y)
+    if 'instagram' in (z['cap']+z.get('say','')).lower() or 'subscribe' not in z['cap'].lower(): sys.exit('The last line needs a "yt" version that says subscribe and does not mention Instagram.')
 MODEL=Path(os.getenv('KOKORO_DIR',HERE/'model'/'kokoro-multi-lang-v1_0'))
 VOICE={'narrator':(3,1.04),'bot':(18,1.08)}
 def voice():
@@ -14,7 +20,7 @@ def voice():
     for n,l in enumerate(J['lines']):
         sid,sp=VOICE[l.get('who','narrator')]; a=t.generate(l.get('say',l['cap']),sid=sid,speed=sp); x=np.array(a.samples); k=np.where(abs(x)>.01)[0]; x=x[max(0,k[0]-400):k[-1]+1500]
         g=3.1 if n==len(J['lines'])-1 else l.get('gap',.3); r.append(dict(id=l['id'],bot=l.get('who')=='bot',cap=l['cap'],s=round(T,3),e=round(T+len(x)/sr,3))); out+=[x,np.zeros(int(g*sr))]; T+=len(x)/sr+int(g*sr)/sr
-    sf.write(W/'v.wav',np.concatenate(out),sr); (W/'t.json').write_text(json.dumps(dict(dur=T,lines=r)))
+    sf.write(W/'v.wav',np.concatenate(out),sr); (W/'t.json').write_text(json.dumps(dict(dur=T,lines=r,yt=YT)))
     for q in r: print(q['id'],q['s'],q['e'])
     print(f'total {T:.1f}s')
 def mix():
@@ -43,7 +49,7 @@ def mix():
     x=L['d1']['s']; m=.034*(pad([110,130.8,164.8,196],0,x+.4)+pad([130.8,164.8,196,293.7],x-.6,d['dur']+.6)); o=v+fx+m; sf.write(W/'mix.wav',o/max(1,abs(o).max()),sr)
 def page(p):
     b=p.chromium.launch(channel='chrome',args=['--allow-file-access-from-files','--no-sandbox']); g=b.new_page(viewport=dict(width=1080,height=1920)); errs=[]; g.on('pageerror',lambda e:errs.append(str(e)))
-    f=HERE/f'.page-{S.name}.html'; f.write_text((HERE/'engine.html').read_text('utf-8').replace('STORYFILE',os.path.relpath(S/'story.js',HERE)),'utf-8'); g.goto(f.as_uri())
+    f=HERE/f'.page-{S.name}{"-yt" if YT else ""}.html'; f.write_text((HERE/'engine.html').read_text('utf-8').replace('STORYFILE',os.path.relpath(S/'story.js',HERE)),'utf-8'); g.goto(f.as_uri())
     if errs: sys.exit('Page error: '+errs[0])
     g.evaluate('d=>init(d)',json.loads((W/'t.json').read_text())); return b,g
 def stills():
@@ -64,8 +70,9 @@ def part(a,z):
         f.stdin.close(); b.close(); sys.exit(f.wait())
 def video():
     mix(); n=int(json.loads((W/'t.json').read_text())['dur']*FPS); h=n//2; [f.unlink() for f in W.glob('p*.mp4')]
-    ps=[subprocess.Popen([sys.executable,__file__,str(S),'part',str(a),str(z)]) for a,z in((0,h),(h,n))]
+    ps=[subprocess.Popen([sys.executable,__file__,str(S),'part',str(a),str(z)]+['--yt']*YT) for a,z in((0,h),(h,n))]
     if any([p.wait() for p in ps]): sys.exit('Rendering failed')
-    (W/'l.txt').write_text(f'file p0.mp4\nfile p{h}.mp4\n'); out=S/f'{S.name}.mp4'
+    (W/'l.txt').write_text(f'file p0.mp4\nfile p{h}.mp4\n'); out=S/f'{S.name}{"-yt" if YT else ""}.mp4'
     subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',str(W/'l.txt'),'-i',str(W/'mix.wav'),'-map','0:v','-map','1:a','-c:v','copy','-af','loudnorm=I=-14:TP=-1.5,aresample=48000','-c:a','aac','-b:a','192k','-movflags','+faststart','-shortest',str(out)],check=True); print(out)
+    if not YT: [subprocess.run([sys.executable,__file__,str(S),k,'--yt'],check=True) for k in('voice','video')]
 {'voice':voice,'stills':stills,'video':video,'part':lambda:part(int(sys.argv[3]),int(sys.argv[4]))}[step]()
