@@ -44,5 +44,12 @@
   "url": "https://raw.githubusercontent.com/Mudasser2415/dev-clean-arch-content/reels/sale-day-api.mp4",
   "youtube_url": "https://raw.githubusercontent.com/Mudasser2415/dev-clean-arch-content/reels/sale-day-api-yt.mp4",
   "caption": "This shopping API froze on sale day. Its CPU was almost idle. 🧊\n\nEvery thread was stuck on one word: .Result\n\n3 steps to fix it in C#:\n1️⃣ Remove .Result and .Wait() from request code\n2️⃣ Use await all the way, from controller to database\n3️⃣ Load test before the sale, not during it\n\nHave you ever found .Result in production code? 👇\n\nFollow @dev.clean.arch for more.\n\n#csharp #dotnet #aspnetcore #softwaredeveloper #programming"
+ },
+ {
+  "id": "wrong-line-bug",
+  "status": "approved",
+  "url": "https://raw.githubusercontent.com/Mudasser2415/dev-clean-arch-content/reels/wrong-line-bug.mp4",
+  "youtube_url": "https://raw.githubusercontent.com/Mudasser2415/dev-clean-arch-content/reels/wrong-line-bug-yt.mp4",
+  "caption": "Two words in this C# code sent a developer to the wrong line for three hours. 🔍\n\n❌ Bad: throw ex;\nThe stack trace starts again from this line, so the real bug disappears from the log.\n\n✅ Good: throw;\nThe stack trace stays complete, all the way back to the bug.\n\n💡 .NET already warns you about this. Look for CA2200 in your build.\n\nHave you ever found throw ex in production code? 👇\n\nFollow @dev.clean.arch for more.\n\n#csharp #dotnet #cleancode #debugging #codinginterview"
  }
 ]
